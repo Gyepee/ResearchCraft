@@ -12,7 +12,7 @@ python researchcraft/campus.py build --path <연구자가 정한 절대 경로> 
 
 - 대상 경로는 없거나 비어 있어야 한다. 상위 폴더는 있어야 한다. 설계도 안에는 지을 수 없다.
 - 엔진·예시 부처·규약을 수정 시각까지 보존해 옮긴다. 설계도에서 시험한 `outputs/` 내용과 `.git`은 옮기지 않는다.
-- 새 경로의 `campus.json`은 `status: built`와 건설 시각·경로·엔진 판·원본 주소를 기록한다. `git init`과 `upstream` 등록까지 하고 commit은 하지 않는다.
+- 새 경로의 `campus.json`은 `status: built`와 건설 시각·엔진 판·원본 주소를 기록한다(호스트 고유 경로는 Git에 넣지 않으므로 기록하지 않는다). `git init`, `upstream` 등록, 지은 그대로의 첫 commit(로컬, Git 사용자 이메일이 설정돼 있을 때)까지 한다. push는 하지 않는다.
 
 ## 지어진 연구단지에서 처음 켜기
 

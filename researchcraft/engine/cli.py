@@ -146,9 +146,14 @@ def main(argv=None):
         print(f'만들고 등록함: {path} · 관계는 campus.json의 relations에서 정합니다')
     elif args.command == 'build':
         from . import build
-        target, upstream = build.build(args.path, args.name)
+        target, upstream, committed = build.build(args.path, args.name)
         print(f'연구단지를 지었습니다: {target}')
         print(f"엔진 원본(upstream): {upstream or '없음 — 나중에 git remote add upstream <주소>'}")
+        if committed:
+            print('첫 commit을 남겼습니다(로컬). 엔진 업데이트는 이 commit과 비교합니다.')
+        else:
+            print('첫 commit을 남기지 못했습니다(Git 사용자 이름·이메일 없음). 설정한 뒤 새 경로에서: '
+                  'git add -A && git commit -m "연구단지 건설" — 첫 commit이 있어야 update가 동작합니다.')
         print('다음: cd ' + str(target) + ' && python researchcraft/campus.py check && python researchcraft/campus.py serve')
         print('그 뒤 중앙 부처 에이전트와 Central/docs/questions_campus_setup.md의 질문부터 대화를 시작하세요.')
     elif args.command == 'survey-data':
@@ -167,7 +172,10 @@ def main(argv=None):
     elif args.command == 'version':
         print('ResearchCraft ' + update.current_version())
     elif args.command == 'update':
-        update.update(args.ref, args.remote, args.dry_run)
+        try:
+            update.update(args.ref, args.remote, args.dry_run)
+        except RuntimeError as exc:
+            sys.exit(str(exc))
     elif args.command == 'selftest':
         from . import selftest
         sys.exit(selftest.run())

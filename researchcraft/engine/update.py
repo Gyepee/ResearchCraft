@@ -13,7 +13,7 @@ import subprocess
 
 from . import registry
 
-UPSTREAM_PATHS = ('researchcraft', '.vscode', 'AGENTS.md', 'CLAUDE.md', 'README.md', '.gitignore')
+UPSTREAM_PATHS = ('researchcraft', '.vscode', 'AGENTS.md', 'CLAUDE.md', 'README.md', 'NOTICE', 'CITATION.cff', '.gitignore')
 
 
 def git(*args, check=True):
@@ -28,6 +28,9 @@ def current_version():
 
 
 def update(ref, remote='upstream', dry_run=False):
+    if git('rev-parse', '--verify', '-q', 'HEAD', check=False).strip() == '':
+        raise RuntimeError('아직 commit이 없습니다. 엔진 업데이트는 마지막 commit과 비교합니다. '
+                           '먼저 지금 상태를 commit하세요: git add -A && git commit -m "연구단지 건설"')
     if remote:
         git('fetch', '--tags', remote)
     dirty = git('status', '--porcelain', '--', *UPSTREAM_PATHS).strip()

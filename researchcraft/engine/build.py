@@ -6,7 +6,9 @@
 - 대상 경로가 없거나 비어 있어야 한다. 이미 무엇이 있으면 멈춘다(덮어쓰지 않음).
 - 엔진·예시 부처·규약을 모두 옮긴다. 시험 산출물(outputs 안)과 .git은 옮기지 않는다.
 - 새 경로에서 `git init`을 하고, 설계도의 원본 저장소 주소를 `upstream`으로 등록한다(엔진 업데이트용).
-- 설계도는 그대로 둔다. commit·push는 하지 않는다.
+- 지은 그대로를 첫 commit으로 남긴다(Git 사용자 이름·이메일이 설정돼 있을 때만, 로컬에만). push는 하지 않는다.
+  첫 commit이 있어야 `update`가 엔진 변경을 비교할 수 있다.
+- 설계도는 그대로 둔다.
 """
 from __future__ import annotations
 
@@ -60,13 +62,20 @@ def build(path, name=None, source=None):
     upstream = _origin(source)
     data['status'] = 'built'
     data['built'] = {'at': datetime.now(timezone.utc).astimezone().isoformat(timespec='seconds'),
-                     'path': str(target), 'engine_version': version, 'upstream': upstream}
+                     'engine_version': version, 'upstream': upstream}
     if name:
         data['campus_name'] = name
     registry.save(data, target)
     git = shutil.which('git')
+    committed = False
     if git:
         subprocess.run([git, 'init', '-q'], cwd=target, check=False)
         if upstream:
             subprocess.run([git, 'remote', 'add', 'upstream', upstream], cwd=target, check=False)
-    return target, upstream
+        email = subprocess.run([git, 'config', 'user.email'], cwd=target, capture_output=True, text=True).stdout.strip()
+        if email:
+            subprocess.run([git, 'add', '-A'], cwd=target, check=False)
+            message = f"연구단지 건설: {data['campus_name']} (ResearchCraft {version})"
+            result = subprocess.run([git, 'commit', '-q', '-m', message], cwd=target, capture_output=True, text=True)
+            committed = result.returncode == 0
+    return target, upstream, committed

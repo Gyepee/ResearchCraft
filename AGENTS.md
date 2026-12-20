@@ -15,7 +15,7 @@
 
 1. 연구자에게 **어느 경로에 연구단지를 지을지** 묻는다. 추측하지 않는다. 예를 보여 줄 수는 있다: `/home/<사용자>/Workspace/<연구단지 이름>`. 연구실마다 `Workspace` 같은 상위 폴더가 없을 수 있다.
 2. 그 경로가 없거나 비어 있는지, 상위 폴더가 있는지, 쓰기 권한이 있는지 확인하고 결과를 연구자에게 말한다. 연구단지 이름(`campus_name`)도 함께 묻는다(나중에 바꿀 수 있음).
-3. 연구자가 확인하면 `python researchcraft/campus.py build --path <절대 경로> --name "<이름>"`으로 ResearchCraft 전체를 그 경로로 옮겨 짓는다. 설계도는 그대로 남고, 새 경로에는 `git init`과 엔진 원본(`upstream`)이 등록된다.
+3. 연구자가 확인하면 `python researchcraft/campus.py build --path <절대 경로> --name "<이름>"`으로 ResearchCraft 전체를 그 경로로 옮겨 짓는다. 설계도는 그대로 남고, 새 경로에는 `git init`, 지은 그대로의 첫 commit(로컬), 엔진 원본(`upstream`)이 생긴다. 첫 commit을 못 남겼다고 나오면 연구자에게 Git 사용자 이름·이메일 설정을 안내한다.
 4. 이후의 모든 일은 새 경로에서 한다. 새 경로에서 `check`·`serve`를 돌리고, 중앙 부처의 [열린 결정](Central/docs/questions_campus_setup.md)부터 연구자와 대화를 시작한다.
 
 대시보드는 설계도 상태에서도 열린다(`campus.py serve`). 예시 연구동만 보이고 카드와 기록은 비어 있으며, 위 절차가 안내로 표시된다.
@@ -44,7 +44,7 @@
 
 | 구역 | 소유 | 고치는 법 |
 |---|---|---|
-| `researchcraft/`, 루트 `AGENTS.md`·`CLAUDE.md`·`README.md`·`.gitignore` | ResearchCraft 원본 저장소 | 여기서 고치지 않는다. `campus.py update --ref <판>`으로만 받는다. 바꿀 점은 원본 관리자에게 제안한다 |
+| `researchcraft/`, `.vscode/`, 루트 `AGENTS.md`·`CLAUDE.md`·`README.md`·`NOTICE`·`CITATION.cff`·`.gitignore` | ResearchCraft 원본 저장소(Jisoo Jung) | 여기서 고치지 않는다. `campus.py update --ref <판>`으로만 받는다. 바꿀 점은 원본 관리자에게 제안한다 |
 | `campus.json` | 이 연구단지의 연구자 | 부처 등록·관계·색·배치 |
 | 각 부처 폴더 | 해당 부처 | 그 부처의 `AGENTS.md`를 따른다 |
 

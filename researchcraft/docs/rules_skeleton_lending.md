@@ -41,7 +41,7 @@ ResearchCraft를 다른 연구(완전히 다른 성격의 프로젝트 포함)�
 
 1. 원본 관리자에게 접근 권한을 받는다. 원본 저장소에 직접 push하지 않는다.
 2. 설계도를 받는다: `git clone <ResearchCraft 주소> ResearchCraft` (특정 판: `git clone --branch v0.1.0-beta.1 …`).
-3. 설계도 폴더에서 에이전트에게 건설을 맡긴다. 에이전트가 경로를 묻고, 연구자가 확인하면 `campus.py build --path <경로>`로 전체를 옮겨 짓는다. 새 경로에는 새 Git 이력이 시작되고 원본이 `upstream`으로 등록된다. 자기 원격 저장소가 있으면 `git remote add origin <주소>`.
+3. 설계도 폴더에서 에이전트에게 건설을 맡긴다. 에이전트가 경로를 묻고, 연구자가 확인하면 `campus.py build --path <경로>`로 전체를 옮겨 짓는다. 새 경로에는 새 Git 이력이 시작되고(지은 그대로를 첫 commit으로 남김), 원본이 `upstream`으로 등록된다. 자기 원격 저장소가 있으면 `git remote add origin <주소>`.
 4. 새 경로의 `campus.json`에서 부처 이름·역할·색을 정하고 예시 부처 폴더 이름을 바꾼다([구조 규칙](rules_campus_structure.md#부처-이름-바꾸기)).
 5. 중앙 부처 `docs/`의 예시 행(가설 `H000`, 프로토콜 `P000`)을 지우고 연구 방향 대화를 시작한다.
 6. `check`·`selftest`를 돌리고 첫 `observe`를 한다.
@@ -52,10 +52,10 @@ ResearchCraft를 다른 연구(완전히 다른 성격의 프로젝트 포함)�
 python researchcraft/campus.py update --ref v0.2.0 --dry-run   # 바뀔 엔진 파일 보기
 python researchcraft/campus.py update --ref v0.2.0             # 엔진 파일만 받기
 python researchcraft/campus.py selftest && python researchcraft/campus.py check
-git add -A researchcraft AGENTS.md CLAUDE.md README.md .gitignore && git commit -m "ResearchCraft v0.2.0"
+git add -A researchcraft .vscode AGENTS.md CLAUDE.md README.md NOTICE CITATION.cff .gitignore && git commit -m "ResearchCraft v0.2.0"
 ```
 
-- `update`는 엔진 경로(`researchcraft/`, 루트 `AGENTS.md`·`CLAUDE.md`·`README.md`·`.gitignore`)만 바꾼다. `campus.json`과 부처 폴더는 건드리지 않는다.
+- `update`는 엔진 경로(`researchcraft/`, `.vscode/`, 루트 `AGENTS.md`·`CLAUDE.md`·`README.md`·`NOTICE`·`CITATION.cff`·`.gitignore`)만 바꾼다. 마지막 commit과 비교하므로 commit이 하나도 없으면 멈춘다. `campus.json`과 부처 폴더는 건드리지 않는다.
 - 엔진 파일에 commit하지 않은 변경이 있으면 멈춘다. 엔진을 고쳐 쓰지 않는다. 필요한 변경은 원본 관리자에게 제안한다.
 - `git pull upstream main`으로 저장소 전체를 합치지 않는다. 예시 부처와 충돌한다.
 - 주 판이 바뀌면 판별 기록의 옮기는 방법을 먼저 읽는다.
@@ -65,7 +65,7 @@ git add -A researchcraft AGENTS.md CLAUDE.md README.md .gitignore && git commit 
 - 화면 규격(배경·연구동 표시·카드 배치·선택·판단 흐름)을 바꾸지 않는다. 다르게 보여야 할 이유가 있으면 원본에 제안한다.
 - 카드는 엔진의 `write_card`로만 쓴다. 판단 기록 파일(`review_records/`)을 손으로 고치지 않는다.
 - 이름 규칙·폴더 네 개·온톨로지 규칙을 따른다. 이 연구단지만의 추가 규칙은 중앙 부처 `AGENTS.md`와 `docs/rules_<주제>.md`에 둔다.
-- 원본의 이름(ResearchCraft)과 글꼴 고지(`dashboard/fonts/OFL.txt`)를 지우지 않는다.
+- 원본의 이름(ResearchCraft), 만든 사람 표기(루트 `NOTICE`·`CITATION.cff`·`README.md`의 Jisoo Jung), 글꼴 고지(`dashboard/fonts/OFL.txt`)를 지우지 않는다. 이 뼈대나 그 아이디어·규격을 다른 곳에 소개하거나 고쳐 내놓을 때는 「ResearchCraft — Jisoo Jung」으로 출처를 밝힌다.
 - 원래 연구실의 자료·기록을 요청하거나 가정하지 않는다.
 
 ## 빌려주기 전 확인 — 빌려주는 쪽

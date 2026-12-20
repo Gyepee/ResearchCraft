@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "ResearchCraft를 쓰거나 그 아이디어를 가져다 쓸 때는 아래처럼 출처를 밝혀 주세요."
+title: "ResearchCraft"
+abstract: "연구 프로젝트를 부처(폴더) 단위로 나누고, 사람의 판단과 에이전트의 일을 검토 카드로 잇는 연구단지 뼈대."
+type: software
+authors:
+  - family-names: "Jung"
+    given-names: "Jisoo"
+    alias: "Gyepee"
+repository-code: "https://github.com/Gyepee/ResearchCraft"
+version: "0.1.0-beta.2"
+date-released: "2026-12-20"

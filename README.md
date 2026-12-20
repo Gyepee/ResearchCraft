@@ -1,6 +1,8 @@
 # ResearchCraft (베타)
 
-> 베타 배포판 `0.1.0-beta.1`. 한국어판만 있다. 규격과 명령은 정식판 전에 바뀔 수 있다.
+**만든 사람: Jisoo Jung** (GitHub [Gyepee](https://github.com/Gyepee)) · 이 뼈대나 아이디어를 가져다 쓰면 출처를 밝혀 주세요([NOTICE](NOTICE)).
+
+> 베타 배포판(판 번호는 [`researchcraft/VERSION`](researchcraft/VERSION)). 한국어판만 있다. 규격과 명령은 정식판 전에 바뀔 수 있다.
 
 연구 프로젝트를 **부처(폴더) 단위로 나누고, 사람의 판단과 에이전트의 일을 검토 카드로 잇는** 연구단지 뼈대다. 연구 주제와 무관하게 쓸 수 있도록, 실험실에서 운영 중인 연구단지 대시보드의 화면·카드·인계 규격만 떼어 냈다.
 
@@ -63,4 +65,4 @@ Python 3.8–3.13에서 시험했다. 외부 패키지 없음.
 
 ## 권리
 
-이 저장소에는 아직 라이선스가 없다. 원 저작자의 허락 없이 복제·배포할 수 없다. 글꼴 `researchcraft/dashboard/fonts/NotoSansKR.woff`는 SIL Open Font License(`OFL.txt`)를 따른다.
+ResearchCraft는 **Jisoo Jung**이 설계하고 배포한다. 이 저장소에는 아직 라이선스가 없으므로 원 저작자의 허락 없이 복제·배포할 수 없다. 허락을 받아 연구단지를 짓거나 아이디어·규격을 가져다 쓸 때는 [`NOTICE`](NOTICE)를 지우지 말고 「ResearchCraft — Jisoo Jung」으로 출처를 밝힌다. 인용 정보는 [`CITATION.cff`](CITATION.cff). 글꼴 `researchcraft/dashboard/fonts/NotoSansKR.woff`는 SIL Open Font License(`OFL.txt`)를 따른다.

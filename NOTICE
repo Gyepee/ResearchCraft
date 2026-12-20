@@ -1,0 +1,14 @@
+ResearchCraft
+Copyright (c) 2026 Jisoo Jung (GitHub: Gyepee)
+https://github.com/Gyepee/ResearchCraft
+
+ResearchCraft는 Jisoo Jung이 설계하고 배포하는 연구단지 뼈대(대시보드 엔진, 검토 카드 규격,
+연구단지 화면 규격, 부처·인계 규약)다.
+
+이 뼈대로 연구단지를 짓거나, 이 뼈대의 일부·아이디어·규격을 가져다 쓰거나 고쳐 내놓을 때는
+이 NOTICE 파일을 지우지 말고, 문서나 화면에 다음과 같이 출처를 밝혀 주세요.
+
+    ResearchCraft — Jisoo Jung (https://github.com/Gyepee/ResearchCraft)
+
+글꼴 researchcraft/dashboard/fonts/NotoSansKR.woff는 SIL Open Font License 1.1
+(researchcraft/dashboard/fonts/OFL.txt)을 따른다.

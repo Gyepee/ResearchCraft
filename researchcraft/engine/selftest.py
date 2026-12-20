@@ -117,9 +117,14 @@ def _run(root):
 
     assert server.state(root)['status'] == 'blueprint'
     from . import build
-    target, _ = build.build(root.parent / 'built_campus', '시험 연구단지', source=root)
+    target, _, committed = build.build(root.parent / 'built_campus', '시험 연구단지', source=root)
+    if committed:
+        import subprocess
+        status = subprocess.run(['git', 'status', '--porcelain'], cwd=target, capture_output=True, text=True).stdout
+        assert status == '', '첫 commit 뒤 남은 변경: ' + status
     built = registry.load(target)
     assert built['status'] == 'built' and built['campus_name'] == '시험 연구단지'
+    assert 'path' not in built['built'], '호스트 고유 경로가 campus.json에 기록됨'
     assert (target / 'researchcraft' / 'campus.py').is_file() and (target / central / 'AGENTS.md').is_file()
     assert not any(p.is_dir() for p in (target / owner / 'outputs').iterdir()), '시험 산출물이 옮겨짐'
     try:
