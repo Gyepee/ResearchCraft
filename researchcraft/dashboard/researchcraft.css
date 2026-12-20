@@ -1,0 +1,24 @@
+/* ResearchCraft에서 새로 더한 요소. 실험실 원본 CSS(base·campus·qc_cards)는 고치지 않고 이 파일에만 더한다. */
+.period-panel{margin:0 0 20px}
+.period-panel h2{margin:0}
+.period-panel table td,.period-panel table th{padding:7px 10px;vertical-align:middle}
+.period-panel tr.period-active{background:#f0f6eb}
+.period-cell{min-width:44px;padding:3px 10px;font-weight:700;border-radius:999px}
+.period-cell.needs_review{color:#a44519;background:#fff0e4;border-color:#f2c9a8}
+.period-cell.handled{color:#7a5a00;background:#fff1b8;border-color:#ecd27a}
+.period-cell.complete{color:#087b63;background:#e3f7ef;border-color:#b5e2cf}
+.period-cell.resolved{color:#23406e;background:#eef3ff;border-color:#c9d6f2}
+.period-bar{width:22%}
+.period-bar span{display:block;height:8px;border-radius:4px;background:#6c9578;min-width:2px}
+.card-range label{display:inline-flex;align-items:center;gap:6px}
+.card-range input[type=date]{min-width:0;flex:none;padding:5px 8px}
+.batch-decision{display:flex;flex-wrap:wrap;gap:8px;align-items:start;margin:10px 0 0}
+.batch-decision textarea{flex:1;min-width:240px;min-height:42px}
+.more-cards{grid-column:1/-1;justify-self:center}
+#engine-version:empty{display:none}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.onboarding{margin:18px 0 0;background:#f1f6ed;border-color:#b6cbb7;border-left:4px solid #446d5c}
+.onboarding h2{margin:0 0 6px;font-size:22px;color:#263f39}
+.onboarding ol{margin:10px 0 0;padding-left:22px;line-height:1.9}
+.onboarding code{background:#e3ecdc;border-radius:4px;padding:1px 5px;font-size:.92em}

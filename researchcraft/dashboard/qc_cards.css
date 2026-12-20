@@ -1,0 +1,86 @@
+/* 원본: 실험실 연구단지 qc_cards.css. 바꾸지 않고 옮긴다. */
+/* 생성물과 작업 */
+.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tickets{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+
+/* 연구동 말풍선: 부처별 검토 카드 수 */
+.output-count{cursor:pointer}
+.output-count path{shape-rendering:crispEdges}
+.output-count .output-shadow{fill:#153a2b;opacity:.34;pointer-events:none}
+.output-count .output-bubble{fill:#247451;stroke:#174c34;stroke-width:2}
+.output-count .output-highlight{fill:#67b789;pointer-events:none}
+.output-count text{fill:white;font-size:17px;font-weight:800;pointer-events:none}
+.output-count:hover .output-bubble,.output-count:focus .output-bubble{fill:#348c61;stroke:#0f3623}
+@media (prefers-reduced-motion:no-preference){.output-count .output-bubble{transition:fill 150ms ease}}
+
+/* 카드 공통: 날짜 묶음 · 머리 · 그림 · 요약 · 선택 */
+.review-date-group{grid-column:1/-1;min-width:0;margin:0 0 12px}
+.review-date-group h4{margin:0 0 8px;font-size:1.05rem}
+.card .identity{font-family:inherit;font-size:13px;color:#5b6b78;margin:6px 0 10px}
+.review-card .cardhead h3{font-size:1rem;min-width:0;overflow-wrap:anywhere}
+.review-card .cardhead .badge{flex-shrink:0}
+.review-card .thumb .artifact{max-height:230px;object-fit:contain}
+.review-card details{font-size:.875rem}
+.review-card pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:#f3f6fa;padding:8px;border-radius:6px;max-height:220px;overflow:auto}
+.review-card details a{display:block;font-size:.85rem;overflow-wrap:anywhere;margin:4px 0}
+.review-body{display:grid;gap:6px;justify-items:start}
+.review-caption{display:flex;flex-direction:column;gap:3px;color:#294536;font-size:.95rem;line-height:1.55}
+.review-caption strong{font-size:1.1rem}
+.review-caption span{font-size:.9rem}
+.review-missing{margin:0;padding:24px 12px;background:#f8fafc;border-radius:8px;text-align:center}
+.session-select{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.session-select input{margin:0;width:auto;min-width:0;flex:none}
+.review-card .card-review-unavailable{font-size:.8rem;margin:4px 0;color:#80571c}
+.review-selectable{cursor:pointer}
+.card.review-selected{outline:2px solid #247451;background:#f0faf4;outline-offset:-2px}
+
+/* 검토 카드 보기: 제목 · 선택 막대 · 판단 입력 */
+.review-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px}
+.review-heading h3{margin:0}
+.batch-review{margin:0 0 14px}
+.batch-review[hidden],.batch-review [hidden]{display:none}
+.batch-review .toolbar{align-items:center;margin:0}
+.batch-review .toolbar strong{margin-right:4px}
+.batch-review [role=status]{margin:8px 0 0}
+.batch-review [role=status]:empty{display:none}
+.review-card p{margin:0}
+.review-card form{display:flex;flex-wrap:wrap;gap:8px;align-items:start;margin:8px 0}
+.review-card form p{width:100%}
+.review-card textarea{max-width:100%;min-height:42px}
+.review-card details p{margin:3px 0}
+.badge.handled{color:#7a5a00;background:#fff1b8}
+.card.state-handled{border-color:#ecd27a}
+.review-caption .decision-note{margin-top:4px;padding:6px 8px;border-radius:6px;background:#fff7d6;color:#5c4500}
+.dept-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.dept-tabs button{font-size:13px;padding:5px 10px}
+.dept-tabs button.active{background:#17375e;color:#fff;border-color:#17375e}
+.drawer-cards{grid-template-columns:1fr}
+.drawer-section{margin:18px 0 8px}
+.drawer-counts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.drawer-counts button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:96px}
+.drawer-counts b{font-size:20px}
+.drawer-list{margin:0;padding:0;list-style:none}
+.drawer-list li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid #eef1ea;font-size:14px}
+.drawer-list b.needs{color:#a44519}
+.drawer-list b.ok{color:#087b63}
+.review-caption{overflow-wrap:anywhere}
+.review-card code{padding:.06em .25em;border-radius:.25em;background:#183c2710;font-size:.92em;overflow-wrap:anywhere}
+.review-caption .resolution-note{margin-top:4px;padding:6px 8px;border-radius:6px;background:#e3f7ef;color:#0b5d45}
+.review-caption .agent-answer{background:#eef3ff;color:#23406e}
+.card-range{flex-wrap:wrap}
+.card-range button{font-size:13px;padding:5px 10px}
+.card-range .card-animal{font:inherit;font-size:13px;font-weight:600;padding:5px 10px;border:0;border-radius:8px;background:var(--primary-soft);color:var(--primary);cursor:pointer}
+.card-range .card-animal.active{background:var(--primary);color:#fff}
+.card-range .card-animal option{background:#fff;color:var(--primary)}
+.card-range{align-items:center}
+.card-calendar{position:relative;display:inline-flex}
+.card-calendar-pop{position:absolute;top:calc(100% + 6px);left:0;z-index:20;width:250px;padding:10px;background:#fff;border:1px solid #dce4ef;border-radius:10px;box-shadow:0 6px 18px #17375e26}
+.card-calendar-pop p{margin:4px 0 6px;font-size:12px}
+.card-calendar-head{display:flex;align-items:center;justify-content:space-between}
+.card-calendar-head button{padding:2px 10px}
+.card-calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.card-calendar-week{font-size:11px;color:#5b6b78}
+.card-calendar-grid button{padding:5px 0;text-align:center;font-size:12px;border:0;background:transparent;border-radius:5px}
+.card-calendar-grid button:hover{background:#eef3ff}
+.card-calendar-grid button.inside{background:#e3ecfb}
+.card-calendar-grid button.edge{background:var(--primary);color:#fff}

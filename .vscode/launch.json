@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "editor-browser",
+      "request": "launch",
+      "name": "연구단지 대시보드 열기",
+      "url": "http://localhost:8780",
+      "preLaunchTask": "연구단지 대시보드 준비"
+    }
+  ]
+}

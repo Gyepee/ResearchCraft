@@ -1,0 +1,44 @@
+{
+  "campus_name": "ResearchCraft 연구단지",
+  "status": "blueprint",
+  "dashboard_port": 8780,
+  "departments": [
+    {
+      "folder": "Central",
+      "label": "중앙 부처",
+      "role": "연구 목적·가설·프로토콜·메인 온톨로지",
+      "kind": "central",
+      "color": "#446d5c",
+      "card_producers": [
+        {
+          "tool": "direction_review",
+          "command": "python Central/scripts/write_direction_cards.py"
+        }
+      ]
+    },
+    {
+      "folder": "Operations",
+      "label": "운영 부처",
+      "role": "대시보드·카드 판단 기록·관측·규약 점검",
+      "kind": "dashboard",
+      "color": "#5f8b8b",
+      "card_producers": []
+    },
+    {
+      "folder": "EmptyModule",
+      "label": "빈 모듈",
+      "role": "새 부처의 출발점. 이름·역할은 연구자가 정한다",
+      "kind": "module",
+      "color": "#7f9e62",
+      "card_producers": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "Central",
+      "to": "Operations",
+      "label": "규약·카드 계약 참조",
+      "kind": "reference"
+    }
+  ]
+}

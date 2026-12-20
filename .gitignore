@@ -1,0 +1,10 @@
+# 부처 산출물·카드·판단 기록·관측 기록은 Git에 올리지 않는다(각 연구단지의 자료).
+/*/outputs/*
+!/*/outputs/.gitkeep
+__pycache__/
+*.pyc
+*.tmp
+.lock
+# 비밀값·호스트 고유 설정
+*.local.json
+.env

@@ -1,0 +1,15 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "연구단지 대시보드 준비",
+      "type": "process",
+      "command": "python3",
+      "windows": {"command": "python"},
+      "args": ["${workspaceFolder}/researchcraft/campus.py", "open"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "problemMatcher": [],
+      "presentation": {"reveal": "silent", "panel": "dedicated", "clear": true}
+    }
+  ]
+}

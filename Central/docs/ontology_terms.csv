@@ -1,0 +1,20 @@
+term_id,label_ko,definition,synonyms,distinct_from,scope,status,decided_on,source
+research_campus,연구단지,대시보드와 그에 연결된 부처·카드·기록 전체로 이루어진 운영 체계,관제실,department,campus,accepted,2026-12-20,ResearchCraft v0.1.0 기본 운영 용어
+department,부처,책임과 폴더를 가진 작업 단위. campus.json에 등록된 폴더 하나,,building,campus,accepted,2026-12-20,ResearchCraft v0.1.0 기본 운영 용어
+building,연구동,대시보드 관계망에서 부처 하나를 나타내는 건물 그림,,department,campus,accepted,2026-12-20,ResearchCraft v0.1.0 기본 운영 용어
+central_department,중앙 부처,연구 목적·가설·프로토콜·메인 온톨로지를 소유하는 부처. 하나뿐이다,,department,campus,accepted,2026-12-20,ResearchCraft v0.1.0 기본 운영 용어
+review_card,검토 카드,대상 하나에 대한 결과를 사람이 보고 판단하도록 부처가 남기는 카드 한 장,작업 카드,,campus,accepted,2026-12-20,ResearchCraft v0.1.0 기본 운영 용어
+card_revision,판,카드 파일의 크기와 수정 시각. 카드가 다시 쓰이면 새 판이 된다,,review_key,campus,accepted,2026-12-20,ResearchCraft v0.1.0 기본 운영 용어
+review_key,판단 키,카드를 가리키는 고정 이름 card:<카드 폴더 경로>. 판단과 처리 기록을 묶는다,,card_revision,campus,accepted,2026-12-20,ResearchCraft v0.1.0 기본 운영 용어
+generated,생성 완료,산출물 파일 묶음을 만들었다는 사실. 품질 통과를 뜻하지 않는다,,quality_passed|analysis_eligible,campus,accepted,2026-12-20,ResearchCraft v0.1.0 기본 운영 용어
+needs_review,검토 필요,부처가 사람의 판단이 필요하다고 표시한 카드 상태,,handled,campus,accepted,2026-12-20,ResearchCraft v0.1.0 기본 운영 용어
+handled,처리 대기,사람이 현재 판에 판단을 남겨 에이전트 처리를 기다리는 상태,,needs_review|resolved,campus,accepted,2026-12-20,ResearchCraft v0.1.0 기본 운영 용어
+resolved,처리 끝,에이전트가 처리를 마쳤다고 기록한 상태. 원본 수정을 뜻하지 않는다,,handled|result_adopted,campus,accepted,2026-12-20,ResearchCraft v0.1.0 기본 운영 용어
+handoff,인계,한 부처가 다른 부처에 일을 넘기는 기록. 받는 부처 인계함 끝에 절로 추가한다,핸드오프,,campus,accepted,2026-12-20,ResearchCraft v0.1.0 기본 운영 용어
+quality_passed,품질 통과,정해진 검사 기준을 통과함. 연구 분석 적격과 다르다,QC 통과,generated|analysis_eligible,campus,accepted,2026-12-20,ResearchCraft v0.1.0 기본 운영 용어
+analysis_eligible,분석 적격,해당 연구·비교의 입력으로 쓸 조건이 확인됨,,quality_passed|result_adopted,campus,accepted,2026-12-20,ResearchCraft v0.1.0 기본 운영 용어
+result_adopted,결과 채택,사람이 특정 실행 결과를 검토해 채택함. 원본 교정이나 외부 쓰기 승인이 아니다,,resolved|analysis_eligible,campus,accepted,2026-12-20,ResearchCraft v0.1.0 기본 운영 용어
+hypothesis,가설,중앙 부처가 관리하는 검증 대상 진술. 예측과 기각 조건을 함께 적는다,,protocol,research,accepted,2026-12-20,ResearchCraft v0.1.0 기본 운영 용어
+protocol,프로토콜,가설을 검증하기 위한 절차와 조건의 묶음. 판을 매긴다,실험 절차,hypothesis,research,accepted,2026-12-20,ResearchCraft v0.1.0 기본 운영 용어
+subject,대상,카드 신원의 subject_id가 가리키는 것. 무엇인지는 연구가 정해지면 중앙 부처가 정한다,,item,research,accepted,2026-12-20,ResearchCraft v0.1.0 기본 운영 용어
+item,항목,대상 안에서 카드 한 장이 가리키는 단위(item_id). 무엇인지는 연구가 정해지면 정한다,,subject,research,accepted,2026-12-20,ResearchCraft v0.1.0 기본 운영 용어

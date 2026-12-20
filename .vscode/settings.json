@@ -1,0 +1,9 @@
+{
+  "remote.autoForwardPorts": true,
+  "remote.portsAttributes": {
+    "8780": {
+      "label": "ResearchCraft 연구단지 대시보드",
+      "onAutoForward": "silent"
+    }
+  }
+}

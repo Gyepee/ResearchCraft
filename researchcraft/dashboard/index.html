@@ -1,0 +1,38 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ResearchCraft 연구단지</title>
+<!-- 화면 규격: researchcraft/docs/contract_campus_map.md, contract_dashboard_cards.md. 원본 CSS 세 개는 실험실 연구단지 것을 그대로 쓴다. -->
+<link rel="stylesheet" href="/static/base.css"><link rel="stylesheet" href="/static/campus.css"><link rel="stylesheet" href="/static/qc_cards.css"><link rel="stylesheet" href="/static/researchcraft.css">
+<main class="main">
+<header><div><h1 id="campus-title">연구단지</h1><div class="muted" id="updated">읽는 중</div></div><div class="header-actions"><span class="badge" id="engine-version"></span> <button id="guide-open" aria-haspopup="dialog">사용 안내</button> <button id="observe-now" class="primary">지금 관측</button></div></header>
+<p id="observation-status" role="status" class="muted"></p>
+<section id="onboarding" class="box onboarding" hidden aria-live="polite"></section>
+<section class="campus-shell">
+ <div class="campus-top"><div><h2>연구단지</h2><div class="campus-label" id="campus-time-label">현재 관측</div></div><div class="canvas-controls"><div class="campus-tabs"><button class="active" aria-pressed="true">운영 관계</button></div></div></div>
+ <div id="campus-map" class="campus-stage"></div>
+ <div class="campus-trend"><div class="trend-head"><strong>워크스페이스 변화</strong><span id="trend-readout" class="muted">그래프 위에 올리면 그 시점의 관측값이 연구동에 표시됩니다 · 누르면 고정</span><div id="trend-legend" class="trend-legend"></div></div><div id="chart"></div>
+  <div class="trend-foot"><div class="campus-tabs trend-range" role="group" aria-label="추세 기간"><button data-range="1d">24시간</button><button data-range="7d">1주</button><button data-range="30d">1달</button><button data-range="all">전체</button></div><div class="extension" id="extensions"></div></div></div>
+ <div class="campus-legend"><span><i class="legend-line"></i>입력·처리 연결</span><span><i class="legend-line dashed"></i>계획·근거 참조</span><span><i class="legend-dot" style="background:#b67219"></i>검토 필요</span><span><i class="legend-dot" style="background:#188775"></i>생성 완료</span><span><i class="legend-dot" style="background:#e87435"></i>픽셀 불꽃 · 검토 10건 이상</span><span id="current-filter">숫자 → 부처 검토 · 연구동 → 상세</span></div>
+ <p id="flow-basis" class="campus-only-note"></p>
+</section>
+<section class="kpis" id="kpis"></section>
+<section class="box period-panel" aria-labelledby="period-title">
+ <div class="flex"><h2 id="period-title">기간별 검토</h2><div class="campus-tabs trend-range" role="group" aria-label="묶음 단위"><button data-period-unit="day">일</button><button data-period-unit="week">주</button><button data-period-unit="month">월</button></div></div>
+ <p class="muted" id="period-scope"></p><div id="period-table" class="guide-table"></div>
+</section>
+<div class="flex" id="work-list"><h2><span id="list-heading">검토 필요</span> <span id="kpi-filter" class="small"></span></h2><span class="muted" id="scope"></span></div>
+<div class="dept-tabs" id="dept-tabs"></div>
+<div class="toolbar card-range" role="group" aria-label="카드 기간"><button data-period-mode="today">오늘</button><button data-period-mode="7d">최근 1주</button><button data-period-mode="30d">최근 1달</button><button data-period-mode="all">전체</button>
+ <label class="small">시작 <input type="date" id="period-from"></label><label class="small">끝 <input type="date" id="period-to"></label><button id="period-apply">기간 적용</button></div>
+<div id="card-list-tools"></div>
+<section id="cards" class="tickets"></section>
+<p id="card-errors" class="muted" role="status"></p>
+<details id="operations-panel" class="box"><summary>문서 변경 · <span id="changes-count"></span></summary><div id="change-list" class="change-list"></div></details>
+<footer>관측 → 카드 → 사용자 판단 → 에이전트 처리 → 카드 다시 쓰기. 이 화면은 분석·원본 수정·외부 쓰기를 실행하지 않습니다. · ResearchCraft</footer>
+</main>
+<dialog id="usage-guide" aria-labelledby="guide-title"><div class="guide-header"><div><span class="guide-eyebrow">연구단지 안내서</span><h2 id="guide-title">무엇을 어디서 확인하나요?</h2></div><button id="guide-close" aria-label="사용 안내 닫기">닫기</button></div><div class="guide-tabs" role="tablist" aria-label="안내 항목"><button role="tab" data-guide="start" aria-selected="true">사용 방법</button><button role="tab" data-guide="terms" aria-selected="false">화면 용어</button><button role="tab" data-guide="structure" aria-selected="false">폴더 구조</button></div><div id="guide-content" role="tabpanel" aria-live="polite"></div></dialog>
+<div id="drawer-backdrop" class="drawer-backdrop"></div>
+<section id="department-drawer" class="department-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title"><div class="drawer-title"><div><h2 id="drawer-title"></h2><div id="drawer-subtitle" class="muted"></div></div><button id="drawer-close" aria-label="상세 닫기">닫기</button></div><div id="drawer-body"></div></section>
+<dialog id="viewer" class="viewer" aria-labelledby="viewer-title"><div class="viewer-head"><strong id="viewer-title"></strong><span><a id="viewer-raw" target="_blank" rel="noopener">새 탭</a> <button id="viewer-close">닫기</button></span></div><iframe id="viewer-frame" title="파일 보기" sandbox></iframe></dialog>
+<script src="/static/campus_art.js"></script>
+<script src="/static/card_layout.js"></script>
+<script src="/static/app.js"></script>
+</html>

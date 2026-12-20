@@ -1,0 +1,2 @@
+hypothesis_id,statement,prediction,rejected_if,status,protocol_ids,departments,decided_on,source
+H000,(예시 행. 실제 가설이 정해지면 지운다) 조건 A에서 측정값 X가 기준 조건보다 크다,A의 X 중앙값이 기준보다 크다,미리 정한 표본 수에서 차이가 없거나 반대,draft,P000,EmptyModule,,guide_research_direction.md 예시

@@ -1,0 +1,138 @@
+"""임시 연구단지에서 핵심 흐름을 시험한다(실제 저장소는 건드리지 않음).
+
+카드 쓰기 → 같은 내용이면 판 유지 → 판단 저장 → 처리 대기 → 처리 기록 → 카드 다시 쓰기 시 이전 판 처리
+→ 관측 추이·문서 변경 → 새 부처 등록 → 규약 점검.
+"""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import tempfile
+import time
+from pathlib import Path
+
+from . import cards, checks, observe, registry, reviews, server, templates
+
+
+def run():
+    source = registry.root()
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp) / 'campus'
+        shutil.copytree(source, root, ignore=shutil.ignore_patterns('.git', 'outputs', '__pycache__'))
+        old = os.environ.get('CAMPUS_ROOT')
+        os.environ['CAMPUS_ROOT'] = str(root)
+        try:
+            _run(root)
+        finally:
+            if old is None:
+                os.environ.pop('CAMPUS_ROOT')
+            else:
+                os.environ['CAMPUS_ROOT'] = old
+    print('selftest 통과')
+    return 0
+
+
+def _run(root):
+    data = registry.load(root)
+    owner = registry.dashboard_owner(data)
+    central = registry.central(data)
+    who = {'subject_id': 'S01', 'date': '2026-01-01', 'item_id': 'run1'}
+    folder = cards.write_card(root, central, 'example_review', who, 'needs_review',
+                              review={'issue': 'example_issue', 'reasons': ['시험 사유'], 'actions': ['hold']},
+                              summary=[{'label': '값', 'value': 1, 'unit': ''}])
+    assert folder.name == 'S01_2026-01-01_run1', folder.name
+    first = cards.revision(folder / 'card.json')
+    time.sleep(0.01)
+    cards.write_card(root, central, 'example_review', who, 'needs_review',
+                     review={'issue': 'example_issue', 'reasons': ['시험 사유'], 'actions': ['hold']},
+                     summary=[{'label': '값', 'value': 1, 'unit': ''}])
+    assert cards.revision(folder / 'card.json') == first, '같은 내용인데 판이 바뀜'
+
+    def by_key():
+        current, errors = cards.read_cards(root, registry.departments(registry.load(root)))
+        assert not errors, errors
+        return {c['key']: c for c in current}
+
+    key = 'card:' + folder.relative_to(root).as_posix()
+    card = by_key()[key]
+    try:
+        reviews.save_decision(root, owner, by_key(), [{'key': key, 'revision': 'old'}], 'comment', '메모')
+        raise AssertionError('이전 판 저장이 막히지 않음')
+    except ValueError:
+        pass
+    try:
+        reviews.save_decision(root, owner, by_key(), [{'key': key, 'revision': card['revision']}], 'approve', '메모')
+        raise AssertionError('허용하지 않는 판단이 저장됨')
+    except ValueError:
+        pass
+    reviews.save_decision(root, owner, by_key(), [{'key': key, 'revision': card['revision']}], 'hold', '근거 확인 필요')
+    states = {c['key']: c for c in server.state(root)['cards']}
+    assert states[key]['state'] == 'handled', states[key]['state']
+    reviews.resolve(root, owner, by_key(), [key], 'needs_user', '사용자 확인 필요')
+    assert {c['key']: c for c in server.state(root)['cards']}[key]['state'] == 'handled'
+    reviews.resolve(root, owner, by_key(), [key], 'resolved', '처리함')
+    assert {c['key']: c for c in server.state(root)['cards']}[key]['state'] == 'resolved'
+    time.sleep(0.01)
+    cards.write_card(root, central, 'example_review', who, 'complete', summary=[{'label': '값', 'value': 2, 'unit': ''}])
+    after = {c['key']: c for c in server.state(root)['cards']}[key]
+    assert after['state'] == 'complete' and after['stale_decision'], after
+
+    # 근거 파일이 카드보다 나중에 바뀌면 판단 저장을 막는다.
+    table = root / central / 'docs' / 'research_hypotheses.csv'
+    folder2 = cards.write_card(root, central, 'example_review', {'subject_id': 'S02', 'item_id': 'run1'}, 'needs_review',
+                               review={'issue': 'example_issue', 'reasons': ['근거 시험']},
+                               source=[table.relative_to(root).as_posix()])
+    key2 = 'card:' + folder2.relative_to(root).as_posix()
+    assert not by_key()[key2]['evidence_changed']
+    time.sleep(0.01)
+    table.write_text(table.read_text(encoding='utf-8') + '\n', encoding='utf-8')
+    assert by_key()[key2]['evidence_changed']
+    try:
+        reviews.save_decision(root, owner, by_key(), [{'key': key2, 'revision': by_key()[key2]['revision']}], 'comment', '메모')
+        raise AssertionError('근거가 바뀐 카드에 판단이 저장됨')
+    except ValueError:
+        pass
+
+    first = observe.observe(root)
+    assert first['document_changes'] == 0
+    doc = root / central / 'docs' / 'log_handoffs.md'
+    doc.write_text(doc.read_text(encoding='utf-8') + '\n추가\n', encoding='utf-8')
+    second = observe.observe(root)
+    assert second['document_changes'] == 1, second
+    history = observe.read_history(root, owner)
+    assert len(history) == 2 and central in history[-1]['departments']
+
+    templates.new_department(root, 'SignalAnalysis', '신호 분석', '시험용 모듈',
+                             purpose='시험 질문', split_reason='시험 이유', done_when='시험 끝')
+    readme = (root / 'SignalAnalysis' / 'README.md').read_text(encoding='utf-8')
+    assert '시험 질문' in readme and '(연구자가 채운다' not in readme
+    assert 'SignalAnalysis' in registry.departments(registry.load(root))
+    found = checks.check_department(root, 'SignalAnalysis')
+    assert not [f for f in found if f['level'] == 'error'], found
+    (root / 'SignalAnalysis' / 'docs' / 'notes.md').write_text('x')
+    (root / 'SignalAnalysis' / 'scripts' / 'final2.py').write_text('')
+    found = checks.check_department(root, 'SignalAnalysis')
+    assert any('notes.md' in f['path'] for f in found) and any('final2.py' in f['path'] for f in found), found
+
+    assert server.state(root)['status'] == 'blueprint'
+    from . import build
+    target, _ = build.build(root.parent / 'built_campus', '시험 연구단지', source=root)
+    built = registry.load(target)
+    assert built['status'] == 'built' and built['campus_name'] == '시험 연구단지'
+    assert (target / 'researchcraft' / 'campus.py').is_file() and (target / central / 'AGENTS.md').is_file()
+    assert not any(p.is_dir() for p in (target / owner / 'outputs').iterdir()), '시험 산출물이 옮겨짐'
+    try:
+        build.build(target, source=root)
+        raise AssertionError('빈 경로가 아닌데 지어짐')
+    except ValueError:
+        pass
+    try:
+        build.build('relative/path', source=root)
+        raise AssertionError('상대 경로가 허용됨')
+    except ValueError:
+        pass
+
+    assert server.allowed_file(root, registry.departments(registry.load(root)), '../etc/passwd') is None
+    assert server.allowed_file(root, [central], f'{central}/outputs/review_records/decisions.jsonl') is None
+    json.dumps(server.state(root), ensure_ascii=False)

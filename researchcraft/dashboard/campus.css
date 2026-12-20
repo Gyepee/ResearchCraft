@@ -1,0 +1,88 @@
+/* 원본: 실험실 연구단지 campus.css. 바꾸지 않고 옮긴다. */
+:root{--navy:#152a40;--blue:#2764d8;--teal:#188c77;--amber:#bd7617;--paper:#f4f6fa}body{background:var(--paper)}aside{display:none}.main{margin:0 auto;max-width:1700px;padding:24px 34px}h1{font-size:29px}.campus-shell{background:#fff;border:1px solid #dce4ef;border-radius:16px;overflow:hidden;margin:22px 0}.campus-top{padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #e4eaf2}.campus-top h2{margin:0 0 7px}.campus-tabs{display:flex;gap:7px}.campus-tabs button{border:0;background:#eff3f9}.campus-tabs button.active{background:#183551;color:#fff}.campus-stage{position:relative;background:radial-gradient(ellipse at 50% 35%,#f9fcff,#eaf1f6);min-height:500px}.campus-stage svg{display:block;width:100%;height:auto;min-height:520px;max-height:780px}.campus-legend{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:14px 24px;font-size:14px;color:#52647d;border-top:1px solid #e3eaf2}.legend-line{width:26px;height:3px;background:#7d96b1;display:inline-block;vertical-align:middle;margin-right:7px}.legend-line.dashed{background:repeating-linear-gradient(90deg,#7d96b1 0 5px,transparent 5px 9px)}.legend-dot{width:9px;height:9px;display:inline-block;border-radius:50%;margin-right:6px}.campus-node{cursor:pointer;outline:none}.campus-node .node-panel{fill:#fff;stroke:#ccdae7;stroke-width:1.2;transition:stroke .15s,filter .15s}.campus-node:hover .node-panel,.campus-node:focus .node-panel,.campus-node.selected .node-panel{stroke:#2c70d3;stroke-width:2.5;filter:drop-shadow(0 4px 8px #1d4c6a22)}.campus-node text{font-family:WorkspaceKorean,Arial,sans-serif;pointer-events:none}.campus-node .node-title{font-size:15px;font-weight:700;fill:#172e48}.campus-node .node-role{font-size:12px;fill:#62768c}.campus-node .node-value{font-size:13px;fill:#39546e}.campus-node .node-flag{font-size:12px;font-weight:600}.edge-label{font-family:WorkspaceKorean,Arial,sans-serif;font-size:12px;fill:#59718a;paint-order:stroke;stroke:#f3f8fc;stroke-width:5px;stroke-linejoin:round}.flow-edge{fill:none;stroke:#9fb2c5;stroke-width:2}.flow-edge.reference{stroke-dasharray:5 6;opacity:.7}.flow-edge.observed{stroke:#4d8fd0;stroke-width:3}.flow-edge.pending{stroke:#c79142}.building-running{animation:workpulse 1.8s ease-in-out infinite}.flow-running{stroke-dasharray:7 8;animation:flowmove 1.5s linear infinite}@keyframes workpulse{50%{filter:drop-shadow(0 0 8px #3c9ace88)}}@keyframes flowmove{to{stroke-dashoffset:-30}}.brief-strip{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px;margin:20px 0}.brief-tile{background:white;border:1px solid #dce4ef;border-radius:12px;padding:18px;cursor:pointer}.brief-tile strong{font-size:25px;display:block;margin:10px 0}.brief-tile p{font-size:14px;color:#64748b;margin:0}.section-top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:25px 0 15px}.section-top h2{margin:0}.department-drawer{position:fixed;top:0;right:0;bottom:0;width:min(540px,100%);background:#fff;box-shadow:-12px 0 60px #102a4540;z-index:30;overflow:auto;padding:28px;transform:translateX(110%);transition:transform .2s}.department-drawer.open{transform:translateX(0)}.drawer-backdrop{position:fixed;inset:0;background:#0f213c45;z-index:25;display:none}.drawer-backdrop.open{display:block}.drawer-title{display:flex;justify-content:space-between;align-items:flex-start}.drawer-title h2{font-size:25px;margin:8px 0}.drawer-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}.drawer-metrics div{background:#f0f5fa;padding:13px;border-radius:9px;font-size:14px}.drawer-metrics b{display:block;font-size:20px;margin:7px 0}.folder-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.folder-tile{border:1px solid #dce5ef;border-radius:9px;padding:13px;font-size:14px;overflow-wrap:anywhere}.folder-tile strong{display:block;margin-bottom:6px}.folder-tile .muted{font-size:13px}.git-row{border-left:2px solid #bed0e6;padding:7px 12px;margin:10px 0;font-size:14px;line-height:1.6}.drawer-path{font-family:monospace;font-size:13px;overflow-wrap:anywhere;background:#eef3f8;border-radius:7px;padding:12px;margin:12px 0}.drawer-actions{position:sticky;bottom:-28px;background:white;padding:16px 0;border-top:1px solid #e5ecf4}.timeline-pick{border:1px solid #d3dfeb;background:#fff;padding:7px;border-radius:7px;font-size:14px}.campus-only-note{font-size:14px;line-height:1.65;color:#63758a;margin-top:12px}.main>.topgrid{display:grid;grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(5,1fr);margin:20px 0}.kpi b{font-size:27px}.campus-node .node-flag-bg{fill:#f0f5fa}.campus-node .node-status-dot{fill:#a4b5c7}.control-links{display:flex;gap:10px;flex-wrap:wrap}#current-filter{font-weight:600;color:#2764d8}.artifact{height:220px}.campus-label{font-size:14px;color:#64748b}.building-pixel{shape-rendering:crispEdges}.canvas-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:1000px){.main{padding:18px}.brief-strip{grid-template-columns:1fr}.campus-stage{overflow:auto}.campus-stage svg{min-width:1050px}.campus-top{align-items:flex-start;flex-direction:column}.kpis{grid-template-columns:repeat(3,1fr)}}@media(prefers-reduced-motion:reduce){.building-running,.flow-running{animation:none}.department-drawer{transition:none}}
+
+h1,h2,h3,button,select{font-family:WorkspaceKorean,Arial,sans-serif}.campus-node .node-title{font-size:14px}.node-git{font-family:WorkspaceKorean,Arial,sans-serif;font-size:11px;fill:#6b7f95}
+
+.trend-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.trend-panel{border:1px solid #dce4ef;border-radius:10px;padding:18px;min-width:0;background:#fbfdff}.trend-value{display:block;font-size:30px;margin-top:10px}.trend-scope{font-weight:600;color:#39546e}.trend-panel svg{display:block;width:100%}@media(max-width:650px){.trend-pair{grid-template-columns:1fr}}
+
+#review-groups{margin:16px 0}.review-group{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid #e4eaf2}.review-group>div{min-width:0;overflow-wrap:anywhere}.review-group>button{flex-shrink:0}@media(max-width:650px){.review-group{align-items:stretch;flex-direction:column}}
+
+#review-selection{margin:16px 0;position:sticky;top:8px;z-index:10;box-shadow:0 3px 14px #17365512}#review-selection .flex{flex-wrap:wrap}.card-select{display:flex;gap:8px;align-items:center;margin-bottom:14px;font-size:14px}.card-select input{min-width:0;flex:none;width:18px;height:18px}.card:has([data-select-review]:checked){outline:2px solid #2477dc}#copy-selected:disabled{opacity:.5;cursor:default}
+
+
+button.kpi{text-align:left;cursor:pointer;color:inherit;font:inherit}button.kpi:hover{border-color:#2c70d3}button.kpi.kpi-active{outline:2px solid #2c70d3}#kpi-filter{font-weight:400;color:#2764d8;margin-left:10px}#kpi-filter button{padding:3px 9px;font-size:13px}#work-list{scroll-margin-top:90px}
+
+#operations-panel{margin:18px 0}.change-list{max-height:280px;overflow:auto}#operations-panel code{overflow-wrap:anywhere}#observation-status{padding:8px 0}#operations-panel summary{font-weight:600;cursor:pointer}
+
+/* 연구단지 정원과 안내서 */
+.campus-shell{border-color:#d9e1ce;border-radius:20px;box-shadow:0 8px 30px #31514508}.campus-top{background:#fffefa;border-color:#e5e9dc}.campus-stage{background:#e6edda;min-height:0}.campus-stage svg{min-height:0;max-height:880px}.campus-legend{background:#fffefa;border-color:#e0e6d6}.node-shadow{fill:#638160;opacity:.14}.campus-node .node-panel{fill:#fffdf6;stroke:#c9d5bc;stroke-width:1.2}.campus-node:hover .node-panel,.campus-node:focus .node-panel,.campus-node.selected .node-panel{stroke:#558c79;stroke-width:2.5;filter:drop-shadow(0 5px 8px #42685120)}.campus-node .node-title{fill:#263f39;font-size:14px}.campus-node .node-role{fill:#71816d}.campus-node .node-value{fill:#3a554b;font-size:14px}.campus-node .node-flag{font-size:11px}.node-git{font-size:10px;fill:#84917f}.flow-edge{stroke:#5f8b8b;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.flow-edge.reference{stroke:#8d9b9d;opacity:.8;stroke-dasharray:4 6}.flow-edge.observed{stroke:#5f8b8b;stroke-width:3}.flow-edge.pending{stroke:#bd8b3c}.edge-caption rect{fill:#fffcf4;stroke:#dce3d2;stroke-width:.8}.edge-label{fill:#60786e;font-size:11px;stroke:none;paint-order:normal}.landscape-tree{shape-rendering:crispEdges;pointer-events:none}.department-overview{background:#f1f6ed;border-left:3px solid #79a088;padding:15px;border-radius:0 9px 9px 0;line-height:1.8}.department-drawer{width:min(650px,100%)}.drawer-task{border:1px solid #dfe7dc;border-radius:12px;padding:16px;margin:12px 0;background:#fffefa}.drawer-task .cardhead{align-items:flex-start;flex-wrap:wrap}.drawer-task .artifact{height:180px}.drawer-task button{padding:6px 10px}.drawer-body h3,#drawer-body h3{margin-top:25px}header>div:last-child{display:flex;gap:9px;align-items:center;flex-wrap:wrap}#usage-guide{width:min(900px,calc(100vw - 36px));max-height:85vh;border:1px solid #d7e1d8;border-radius:18px;padding:0;color:#233e36;background:#fffefa;box-shadow:0 24px 80px #182f3b35}#usage-guide::backdrop{background:#142d3859;backdrop-filter:blur(3px)}.guide-header{padding:25px 28px;display:flex;justify-content:space-between;gap:20px;align-items:center;background:#edf4e9}.guide-header h2{margin:6px 0 0;font-size:23px}.guide-eyebrow{font-size:12px;color:#6a836f;letter-spacing:1px}.guide-tabs{display:flex;gap:8px;padding:16px 28px;border-bottom:1px solid #e1e8da;position:sticky;top:0;background:#fffefa;z-index:1}.guide-tabs button{border:0;background:#edf2e8}.guide-tabs button.active,.guide-tabs button[aria-selected=true]{color:white;background:#446d5c}#guide-content{padding:8px 28px 28px;line-height:1.8}#guide-content h3{font-size:18px;margin:24px 0 12px}.guide-intro h3{font-size:23px!important}.guide-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.guide-steps article{background:#f1f5eb;border-radius:11px;padding:18px}.guide-steps p{font-size:14px}.guide-table{overflow:auto}.guide-table th{background:#edf3e8}.guide-table td,.guide-table th{vertical-align:top;font-size:14px}#guide-content code{background:#edf2e9;border-radius:4px;padding:2px 4px;font-size:13px}#guide-content pre{background:#edf2e9;line-height:1.6}
+@media(max-width:1000px){.campus-stage svg{min-width:1200px;max-height:none}}@media(max-width:650px){.guide-steps{grid-template-columns:1fr}.guide-header,.guide-tabs{padding:18px}#guide-content{padding:8px 18px 20px}.guide-header h2{font-size:19px}}
+.main a,.main .muted,#drawer-body a{overflow-wrap:anywhere}.box,.card{min-width:0}
+.drawer-task-filters{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}.drawer-task-filters button{font-size:13px;padding:7px 10px;background:#f0f4ed;border:0}.drawer-task-filters button.active{background:#446d5c;color:white}
+
+.campus-node.review-overload .node-panel{stroke:#d79b70;fill:#fffaf0}.pixel-flame{transform-box:fill-box;transform-origin:center bottom;animation:review-flame 2.4s ease-in-out infinite}.flame-1{animation-delay:-.8s}.flame-2{animation-delay:-1.6s}.review-fire{shape-rendering:crispEdges;pointer-events:none}@keyframes review-flame{0%,100%{transform:scaleY(.88)}50%{transform:scaleY(1.05)}}@media(prefers-reduced-motion:reduce){.pixel-flame{animation:none}}
+
+/* 공통 조작 색상: 연구단지 그린 */
+:root{--primary:#446d5c;--primary-hover:#355747;--primary-soft:#edf3e8;--primary-line:#b6cbb7;--blue:#446d5c;--paper:#f4f6ef}button{color:var(--primary);border-color:#cad8c8}button:hover:not(:disabled){background:#f0f5ec;border-color:#8eaf93}button.primary,.campus-tabs button.active,.guide-tabs button.active,.guide-tabs button[aria-selected=true],.drawer-task-filters button.active,.nav button.active{background:var(--primary);color:#fff;border-color:var(--primary)}button.primary:hover:not(:disabled),.campus-tabs button.active:hover,.guide-tabs button.active:hover,.drawer-task-filters button.active:hover{background:var(--primary-hover)}.campus-tabs button,.guide-tabs button,.drawer-task-filters button{background:var(--primary-soft);color:var(--primary)}button.kpi:hover{border-color:#8eaf93;background:#f8fbf4}button.kpi.kpi-active{outline:2px solid var(--primary);background:#f0f6eb}a,#kpi-filter,#current-filter{color:var(--primary)}.notice{background:#edf4e8;border-left-color:#6c9578}.bar span{background:#6c9578}input,select,textarea{border-color:#cad8c8;accent-color:var(--primary)}input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #628b6e;outline-offset:3px}.card:has([data-select-review]:checked){outline-color:var(--primary)}.timeline-pick{border-color:#cad8c8}.drawer-metrics div,.folder-tile,.trend-panel{background:#f5f8f0}.drawer-path{background:#edf3e8}.git-row{border-color:#b6cbb7}.guide-tabs button[aria-selected=false]{color:var(--primary)}.legend-line{background:#5f8b8b}.legend-line.dashed{background:repeating-linear-gradient(90deg,#8d9b9d 0 5px,transparent 5px 9px)}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 2026-11-30 픽셀 캠퍼스 · 추세 연동 · 에이전트 탭 · 열람 창 (기존 색·글꼴 유지) */
+.campus-trend{background:#fff;border-top:1px solid #dce4ef;padding:18px 24px 20px}
+.trend-head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.trend-head strong{font-size:16px;color:#172e48}
+.trend-svg{width:100%;height:auto;display:block;touch-action:pan-y;cursor:crosshair}
+.trend-line{fill:none;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.trend-line.count{stroke:#446d5c}.trend-line.bytes{stroke:#7f9e62}
+.trend-dot{fill:#fff;stroke-width:3}.trend-dot.count{stroke:#446d5c}.trend-dot.bytes{stroke:#7f9e62}
+.trend-axis{stroke:#cbd5e1}.trend-tick{font-size:12px;fill:#64748b}.trend-tick.count{fill:#446d5c}.trend-tick.bytes{fill:#7f9e62}
+.trend-cursor-line{stroke:#64748b;stroke-width:1.5}
+.trend-legend{display:flex;gap:18px;font-size:13px;color:#39546e}
+.key::before{content:'';display:inline-block;width:18px;height:5px;margin-right:6px;vertical-align:middle;border-radius:3px}
+.key.count::before{background:#446d5c}.key.bytes::before{background:#7f9e62}
+.trend-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.trend-foot .extension{margin:0}
+.tickets{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.card{display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0}
+.card .reason{margin:0}
+.thumb{padding:0;border:0;background:#f8fafc;border-radius:8px;overflow:hidden;cursor:zoom-in;display:block;width:100%}
+.thumb .artifact{width:100%;height:auto;max-height:260px;object-fit:contain;margin:0;display:block}
+.card-actions button{font-size:13px;padding:6px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:4px 10px}
+.card-actions{display:flex;gap:6px;flex-wrap:wrap}
+.viewer{width:min(1100px,96vw);height:min(88vh,900px);padding:0;border:0;border-radius:12px;overflow:hidden}
+.viewer[open]{display:flex;flex-direction:column}
+.viewer-head{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:12px 18px;border-bottom:1px solid #dce4ef;word-break:break-all}
+.viewer-head a{margin-right:8px}
+.viewer iframe{flex:1;border:0;width:100%;background:#fff}
+#existing-output-list,#cleanup-review-list{min-width:0;overflow-wrap:anywhere}
+#existing-output-list pre,#cleanup-review-list pre{max-width:100%;overflow-x:auto}
+.count-dot:not(:empty){display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:#b67219;color:#fff;font-size:11px;margin-left:4px;line-height:18px}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:560px){.campus-stage svg{min-width:900px}.campus-trend{padding:14px}.viewer{width:100vw;max-width:100vw;height:100vh;max-height:100vh;border-radius:0}}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 워크스페이스 변화 칸: 위(연구단지 머리)·아래(범례) 칸과 같은 배경·테두리·여백, 기간 버튼은 확장자 칩과 같은 높이 (2026-11-30) */
+.campus-trend{background:#fffefa;border-top:1px solid #e0e6d6;padding:20px 24px}
+.trend-head{margin-bottom:12px}
+.trend-head .trend-legend{margin-left:auto}
+.trend-foot{margin-top:14px}
+.trend-range button{padding:5px 14px;font-size:13px;border-radius:999px;min-height:0;line-height:1.4}
+.trend-foot .badge{background:#eef2e6;color:#46604f;border:0;padding:5px 12px;font-size:13px;line-height:1.4;border-radius:999px}
+@media(max-width:560px){.campus-trend{padding:16px}.trend-head .trend-legend{margin-left:0}}
+.campus-shell>.campus-only-note{padding:0 24px}
+/* 관측된 작업: 건수 이름표를 누르면 아래 목록을 그 작업으로 거른다 (2026-11-30) */
+.edge-link{cursor:pointer;outline:none}
+.edge-link rect{fill:#fff7e6;stroke:#c9a46a}
+.edge-link:hover rect,.edge-link:focus rect{fill:#ffefcf;stroke:#b67219;stroke-width:1.4}
+.edge-count{font-weight:700;fill:#8a5a17}
+/* 연구동 카드 폭 290px·글자 키움 (2026-11-30) */
+.campus-node .node-title{font-size:17px}
+.campus-node .node-role{font-size:13.5px}
+.campus-node .node-value{font-size:16px}
+.campus-node .node-flag{font-size:13px}
+.node-git{font-size:11.5px}
+/* 카드 아래 2단: 왼쪽 파일 정보, 오른쪽 상태·Git (2026-11-30) */
+.campus-node .node-value{font-size:15.5px}
+.campus-node .node-flag{font-size:12.5px}
+.node-git{font-size:11px}
