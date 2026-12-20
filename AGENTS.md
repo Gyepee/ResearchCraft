@@ -44,7 +44,7 @@
 
 | 구역 | 소유 | 고치는 법 |
 |---|---|---|
-| `researchcraft/`, `.vscode/`, 루트 `AGENTS.md`·`CLAUDE.md`·`README.md`·`NOTICE`·`CITATION.cff`·`.gitignore` | ResearchCraft 원본 저장소(Jisoo Jung) | 여기서 고치지 않는다. `campus.py update --ref <판>`으로만 받는다. 바꿀 점은 원본 관리자에게 제안한다 |
+| `researchcraft/`, `.vscode/`, 루트 `AGENTS.md`·`CLAUDE.md`·`README.md`·`NOTICE`·`CITATION.cff`·`.gitignore` | ResearchCraft 원본 저장소(Jisoo Jung) | 원본 새 판은 `campus.py update --ref <판>`으로 받는다. 이 연구단지에 필요하면 연구자의 승인을 받아 고쳐 써도 된다. 고친 이유를 commit 메시지에 남기면 `update`가 원본 변경과 합친다. 원본에도 있으면 좋을 변경·바라는 점은 원본 저장소 Issues(github.com/Gyepee/ResearchCraft)로 알려 주면 좋다(올리는 일은 연구자가 요청할 때만) |
 | `campus.json` | 이 연구단지의 연구자 | 부처 등록·관계·색·배치 |
 | 각 부처 폴더 | 해당 부처 | 그 부처의 `AGENTS.md`를 따른다 |
 

@@ -17,7 +17,7 @@
 ```text
 AGENTS.md            헌법(모든 에이전트가 먼저 읽음)
 campus.json          부처 등록부: 이름·역할·색·배치·관계·카드 생산기 (연구자 소유)
-researchcraft/       엔진(판 관리, 빌려 간 쪽은 고치지 않음)
+researchcraft/       엔진(원본이 판 관리, 연구단지에서 필요하면 고쳐 씀)
   campus.py            단일 명령 진입점
   engine/              카드·판단 기록·관측·규약 점검·서버 (Python 표준 라이브러리만)
   dashboard/           화면: 실험실 원본 CSS·픽셀 그림·글꼴 + 카드 배치·선택 막대

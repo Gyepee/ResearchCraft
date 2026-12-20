@@ -108,6 +108,7 @@ def build_parser():
     p.add_argument('target', help='자료 폴더 또는 파일')
     p.add_argument('--output', help='결과 md 경로(예: SignalAnalysis/docs/facts_raw_recordings_format.md). 이미 있으면 쓰지 않는다')
     sub.add_parser('version', help='엔진 판 번호')
+    sub.add_parser('engine-changes', help='이 연구단지에서 원본과 다르게 고친 엔진 파일과 commit(읽기만)')
     p = sub.add_parser('update', help='원본 저장소의 정해진 판에서 엔진 파일만 받아 온다')
     p.add_argument('--ref', required=True, help='태그(예: v0.2.0) 또는 upstream/main')
     p.add_argument('--remote', default='upstream')
@@ -171,6 +172,10 @@ def main(argv=None):
             print(text)
     elif args.command == 'version':
         print('ResearchCraft ' + update.current_version())
+    elif args.command == 'engine-changes':
+        text, code = update.engine_changes()
+        print(text)
+        sys.exit(code)
     elif args.command == 'update':
         try:
             update.update(args.ref, args.remote, args.dry_run)

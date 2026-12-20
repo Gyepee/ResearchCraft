@@ -39,7 +39,7 @@ ResearchCraft를 다른 연구(완전히 다른 성격의 프로젝트 포함)�
 
 ## 받아 가기 — 빌려 가는 쪽
 
-1. 원본 관리자에게 접근 권한을 받는다. 원본 저장소에 직접 push하지 않는다.
+1. 원본 저장소 github.com/Gyepee/ResearchCraft(공개)에서 받는다. 원본 저장소의 `main`에 직접 push하지 않는다(제안은 아래 「공동 연구자와 함께 쓸 때」).
 2. 설계도를 받는다: `git clone <ResearchCraft 주소> ResearchCraft` (특정 판: `git clone --branch v0.1.0-beta.1 …`).
 3. 설계도 폴더에서 에이전트에게 건설을 맡긴다. 에이전트가 경로를 묻고, 연구자가 확인하면 `campus.py build --path <경로>`로 전체를 옮겨 짓는다. 새 경로에는 새 Git 이력이 시작되고(지은 그대로를 첫 commit으로 남김), 원본이 `upstream`으로 등록된다. 자기 원격 저장소가 있으면 `git remote add origin <주소>`.
 4. 새 경로의 `campus.json`에서 부처 이름·역할·색을 정하고 예시 부처 폴더 이름을 바꾼다([구조 규칙](rules_campus_structure.md#부처-이름-바꾸기)).
@@ -55,18 +55,33 @@ python researchcraft/campus.py selftest && python researchcraft/campus.py check
 git add -A researchcraft .vscode AGENTS.md CLAUDE.md README.md NOTICE CITATION.cff .gitignore && git commit -m "ResearchCraft v0.2.0"
 ```
 
-- `update`는 엔진 경로(`researchcraft/`, `.vscode/`, 루트 `AGENTS.md`·`CLAUDE.md`·`README.md`·`NOTICE`·`CITATION.cff`·`.gitignore`)만 바꾼다. 마지막 commit과 비교하므로 commit이 하나도 없으면 멈춘다. `campus.json`과 부처 폴더는 건드리지 않는다.
-- 엔진 파일에 commit하지 않은 변경이 있으면 멈춘다. 엔진을 고쳐 쓰지 않는다. 필요한 변경은 원본 관리자에게 제안한다.
+- `update`는 엔진 경로(`researchcraft/`, `.vscode/`, 루트 `AGENTS.md`·`CLAUDE.md`·`README.md`·`NOTICE`·`CITATION.cff`·`.gitignore`)만 바꾼다. 마지막 commit과 비교하므로 commit이 하나도 없으면 멈춘다. 받을 엔진 경로 목록은 `researchcraft/ENGINE_PATHS`(지금 판과 받을 판의 목록을 합침)다. 원본 관리자는 엔진 파일을 루트에 새로 둘 때 이 목록과 `update.py`의 `UPSTREAM_PATHS`를 함께 고친다(`selftest`가 둘이 같은지 확인). `campus.json`과 부처 폴더는 건드리지 않는다.
+- 엔진 파일에 commit하지 않은 변경이 있으면 멈춘다. 고친 것이라면 이유를 적어 commit한 뒤 다시 돌린다.
+- 이 연구단지에서 고쳐 commit한 엔진 파일은 덮어쓰지 않는다. 지금 판의 원본 태그와 비교해 원본 변경과 3-way로 합치고, 합칠 수 없는 파일(충돌·그림 같은 이진 파일)은 그대로 두고 목록으로 알린다. `--dry-run`으로 어느 파일이 받음·합침·남김인지 먼저 본다.
 - `git pull upstream main`으로 저장소 전체를 합치지 않는다. 예시 부처와 충돌한다.
 - 주 판이 바뀌면 판별 기록의 옮기는 방법을 먼저 읽는다.
 
 ## 빌려 가는 쪽이 지킬 것
 
-- 화면 규격(배경·연구동 표시·카드 배치·선택·판단 흐름)을 바꾸지 않는다. 다르게 보여야 할 이유가 있으면 원본에 제안한다.
+- 빌려주는 것은 **모듈화된 연구단지의 생각과 그 규격**이다. 연구단지에 더 필요한 변경(화면·카드·규약·엔진 코드)은 해도 된다. 고친 이유를 commit에 남기면 원본 새 판을 받을 때 합쳐진다.
+- 원본 저장소에도 있으면 좋을 변경이나 바라는 점은 원본 저장소 Issues(github.com/Gyepee/ResearchCraft)로 알려 주면 좋다. 여러 연구단지에 쓸모 있는 변경은 원본 새 판에 반영한다.
 - 카드는 엔진의 `write_card`로만 쓴다. 판단 기록 파일(`review_records/`)을 손으로 고치지 않는다.
 - 이름 규칙·폴더 네 개·온톨로지 규칙을 따른다. 이 연구단지만의 추가 규칙은 중앙 부처 `AGENTS.md`와 `docs/rules_<주제>.md`에 둔다.
 - 원본의 이름(ResearchCraft), 만든 사람 표기(루트 `NOTICE`·`CITATION.cff`·`README.md`의 Jisoo Jung), 글꼴 고지(`dashboard/fonts/OFL.txt`)를 지우지 않는다. 이 뼈대나 그 아이디어·규격을 다른 곳에 소개하거나 고쳐 내놓을 때는 「ResearchCraft — Jisoo Jung」으로 출처를 밝힌다.
 - 원래 연구실의 자료·기록을 요청하거나 가정하지 않는다.
+
+## 공동 연구자와 함께 쓸 때 — 변경 추적
+
+빌려 간 쪽이 공동 연구자이면 엔진을 포함해 필요한 것은 고쳐 쓰게 둔다. 원본 관리자는 아래 세 가지로 무엇이 바뀌었는지 본다. 자동으로 원본에 알리는 장치는 두지 않는다(연구 내용이 원본 쪽으로 새지 않게).
+
+| 무엇을 | 어떻게 | 원본 관리자가 보는 곳 |
+|---|---|---|
+| 연구단지 전체(연구 내용 포함) | 공동 연구자가 자기 연구단지를 GitHub **비공개** 저장소로 올리고 원본 관리자(`Gyepee`)를 Collaborator로 초대한다 | 그 저장소의 커밋·브랜치. 바꿀 때마다 push하면 그대로 보인다 |
+| 원본과 달라진 엔진 파일 | 연구단지에서 `python researchcraft/campus.py engine-changes`(읽기만) | 지금 판의 원본 태그와 다른 엔진 파일 목록, 그 파일을 바꾼 commit |
+| 원본에 넣고 싶은 변경 | 원본 저장소를 **Fork**해 `contrib/<이름>_<주제>` 브랜치로 올리고 Pull request를 연다. 바라는 점만 있으면 Issues | 원본 저장소의 Pull requests·Issues. 받아들인 변경은 새 판으로 낸다 |
+
+- 엔진을 고친 commit은 메시지 첫머리에 `엔진:`을 붙인다(예: `엔진: 카드에 단위 표시 추가`). `engine-changes`와 커밋 목록에서 바로 구분된다.
+- 공동 연구자에게 원본 저장소 쓰기 권한을 주는 방식도 된다. 그때는 `main` 보호(Settings → Branches → Pull request 필수)를 켜고 브랜치로만 올리게 한다.
 
 ## 빌려주기 전 확인 — 빌려주는 쪽
 

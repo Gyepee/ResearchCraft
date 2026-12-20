@@ -20,6 +20,10 @@ def run():
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp) / 'campus'
         shutil.copytree(source, root, ignore=shutil.ignore_patterns('.git', 'outputs', '__pycache__'))
+        data = registry.load(root)  # 지은 연구단지에서 돌려도 설계도 상태로 시험한다
+        data['status'] = 'blueprint'
+        data.pop('built', None)
+        registry.save(data, root)
         old = os.environ.get('CAMPUS_ROOT')
         os.environ['CAMPUS_ROOT'] = str(root)
         try:
@@ -125,6 +129,9 @@ def _run(root):
     built = registry.load(target)
     assert built['status'] == 'built' and built['campus_name'] == '시험 연구단지'
     assert 'path' not in built['built'], '호스트 고유 경로가 campus.json에 기록됨'
+    from . import update
+    listed = update._parse((root / update.LIST_FILE).read_text(encoding='utf-8'))
+    assert tuple(listed) == update.UPSTREAM_PATHS, 'ENGINE_PATHS와 UPSTREAM_PATHS가 다름'
     assert (target / 'researchcraft' / 'campus.py').is_file() and (target / central / 'AGENTS.md').is_file()
     assert not any(p.is_dir() for p in (target / owner / 'outputs').iterdir()), '시험 산출물이 옮겨짐'
     try:
