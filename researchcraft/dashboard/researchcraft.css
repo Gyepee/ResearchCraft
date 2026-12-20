@@ -22,3 +22,18 @@
 .onboarding h2{margin:0 0 6px;font-size:22px;color:#263f39}
 .onboarding ol{margin:10px 0 0;padding-left:22px;line-height:1.9}
 .onboarding code{background:#e3ecdc;border-radius:4px;padding:1px 5px;font-size:.92em}
+/* 연구단지 배경 테마(campus_themes.js). 잔디밭은 원본 그대로, 우주 정거장은 어두운 바탕에 맞춘 선 색만 바꾼다. */
+#map-theme button{font-size:13px;padding:6px 12px}
+.campus-stage.theme-station{background:#0b1124}
+.theme-station .flow-edge{stroke:#7fd0e0}
+.theme-station .flow-edge.reference{stroke:#93a3c6;opacity:.9}
+.theme-station .flow-edge.pending{stroke:#ffbf5a}
+.theme-station .node-shadow{fill:#000;opacity:.35}
+.station-alert .alert-lamp{animation:station-lamp 1.1s steps(2,end) infinite}
+.station-sparkle{animation:station-twinkle 2.4s steps(3,end) infinite;opacity:.8}
+.station-sparkle:nth-of-type(2n){animation-delay:.8s}
+@keyframes station-lamp{50%{fill:#8f2633}}
+@keyframes station-twinkle{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.station-alert .alert-lamp,.station-sparkle{animation:none}}
+/* 코드 글꼴에 한글이 없을 때(예: <사용자>) 한글 글꼴로 이어 쓴다 */
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",WorkspaceKorean,monospace}

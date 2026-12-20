@@ -1,5 +1,7 @@
 # 규칙: 뼈대를 빌려주고 받기
 
+> 원본: ResearchCraft (Jisoo Jung). 이 연구단지에서 고친 곳은 「연구단지 수정」 표시로 구분한다([구분 규칙](rules_origin_and_local_changes.md)).
+
 ResearchCraft를 다른 연구(완전히 다른 성격의 프로젝트 포함)에 빌려줄 때의 규칙이다. 빌려주는 쪽 = ResearchCraft 원본 저장소 관리자, 빌려 가는 쪽 = 새 연구단지의 연구자와 그 에이전트.
 
 ## 무엇을 빌려주나
@@ -8,7 +10,7 @@ ResearchCraft를 다른 연구(완전히 다른 성격의 프로젝트 포함)�
 |---|---|
 | `researchcraft/` 전체: 카드·판단·관측·점검 코드, 대시보드 화면·그림·글꼴, 규격 문서, 기준 이미지 | 원래 연구실의 자료·산출물·판단 기록·실험노트 |
 | 루트 `AGENTS.md`·`CLAUDE.md`·`README.md`·`.gitignore` | 원래 연구실의 연구 주제·가설·부처 이름 |
-| 예시 부처 세 개(`Central`·`Operations`·`EmptyModule`)의 틀과 예시 행 | 비밀값, 서버 주소, 개인 계정 정보 |
+| 예시 부처 네 개(`Central`·`DataGovernance`·`DataLibrary`·`EmptyModule`)의 틀과 예시 행 | 비밀값, 서버 주소, 개인 계정 정보 |
 
 예시 부처는 출발점일 뿐이다. 빌려 간 쪽이 이름·역할·수·관계를 모두 바꾼다.
 

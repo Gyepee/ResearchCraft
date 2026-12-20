@@ -6,11 +6,11 @@
 <p id="observation-status" role="status" class="muted"></p>
 <section id="onboarding" class="box onboarding" hidden aria-live="polite"></section>
 <section class="campus-shell">
- <div class="campus-top"><div><h2>연구단지</h2><div class="campus-label" id="campus-time-label">현재 관측</div></div><div class="canvas-controls"><div class="campus-tabs"><button class="active" aria-pressed="true">운영 관계</button></div></div></div>
+ <div class="campus-top"><div><h2>연구단지</h2><div class="campus-label" id="campus-time-label">현재 관측</div></div><div class="canvas-controls"><div class="campus-tabs" id="map-theme" role="group" aria-label="연구단지 배경"></div><div class="campus-tabs"><button class="active" aria-pressed="true">운영 관계</button></div></div></div>
  <div id="campus-map" class="campus-stage"></div>
  <div class="campus-trend"><div class="trend-head"><strong>워크스페이스 변화</strong><span id="trend-readout" class="muted">그래프 위에 올리면 그 시점의 관측값이 연구동에 표시됩니다 · 누르면 고정</span><div id="trend-legend" class="trend-legend"></div></div><div id="chart"></div>
   <div class="trend-foot"><div class="campus-tabs trend-range" role="group" aria-label="추세 기간"><button data-range="1d">24시간</button><button data-range="7d">1주</button><button data-range="30d">1달</button><button data-range="all">전체</button></div><div class="extension" id="extensions"></div></div></div>
- <div class="campus-legend"><span><i class="legend-line"></i>입력·처리 연결</span><span><i class="legend-line dashed"></i>계획·근거 참조</span><span><i class="legend-dot" style="background:#b67219"></i>검토 필요</span><span><i class="legend-dot" style="background:#188775"></i>생성 완료</span><span><i class="legend-dot" style="background:#e87435"></i>픽셀 불꽃 · 검토 10건 이상</span><span id="current-filter">숫자 → 부처 검토 · 연구동 → 상세</span></div>
+ <div class="campus-legend"><span><i class="legend-line"></i>입력·처리 연결</span><span><i class="legend-line dashed"></i>계획·근거 참조</span><span><i class="legend-dot" style="background:#b67219"></i>검토 필요</span><span><i class="legend-dot" style="background:#188775"></i>생성 완료</span><span id="legend-alert"><i class="legend-dot" style="background:#e87435"></i>픽셀 불꽃 · 검토 10건 이상</span><span id="current-filter">숫자 → 부처 검토 · 연구동 → 상세</span></div>
  <p id="flow-basis" class="campus-only-note"></p>
 </section>
 <section class="kpis" id="kpis"></section>
@@ -33,6 +33,7 @@
 <section id="department-drawer" class="department-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title"><div class="drawer-title"><div><h2 id="drawer-title"></h2><div id="drawer-subtitle" class="muted"></div></div><button id="drawer-close" aria-label="상세 닫기">닫기</button></div><div id="drawer-body"></div></section>
 <dialog id="viewer" class="viewer" aria-labelledby="viewer-title"><div class="viewer-head"><strong id="viewer-title"></strong><span><a id="viewer-raw" target="_blank" rel="noopener">새 탭</a> <button id="viewer-close">닫기</button></span></div><iframe id="viewer-frame" title="파일 보기" sandbox></iframe></dialog>
 <script src="/static/campus_art.js"></script>
+<script src="/static/campus_themes.js"></script>
 <script src="/static/card_layout.js"></script>
 <script src="/static/app.js"></script>
 </html>

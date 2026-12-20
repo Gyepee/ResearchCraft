@@ -1,5 +1,7 @@
 # 안내: 대시보드 실행과 카드 만들기
 
+> 원본: ResearchCraft (Jisoo Jung). 이 연구단지에서 고친 곳은 「연구단지 수정」 표시로 구분한다([구분 규칙](rules_origin_and_local_changes.md)).
+
 ResearchCraft 엔진 안내. 필요한 것: Python 3.8 이상(표준 라이브러리만 사용), Git. 모든 명령은 저장소 루트에서 실행한다.
 
 ## 설계도와 건설
@@ -25,17 +27,21 @@ python researchcraft/campus.py observe         # 첫 관측(이후 관측과 비
 
 포트는 `campus.json`의 `dashboard_port`(기본 8780)다. 다른 대시보드와 겹치면 이 값을 바꾸고 `.vscode/launch.json`의 주소와 `.vscode/settings.json`의 포트 이름표도 같이 바꾼다. VS Code로 원격 서버에 접속해 있으면 F5가 서버를 띄운 뒤 VS Code가 그 포트를 내 컴퓨터로 전달해야 열린다. 처음 한 번 「연결 거부」가 나오면 「포트」 탭에서 전달됐는지 확인하고 F5를 다시 누른다. 서버는 이 컴퓨터(127.0.0.1)에서만 열린다. 다른 컴퓨터에서 보려면 SSH 터널을 쓴다: `ssh -L 8780:127.0.0.1:8780 <서버>`. 판단 저장 요청은 화면이 받은 토큰과 같은 출처만 받는다.
 
+### 배경 고르기
+
+배경은 잔디밭과 우주 정거장 두 가지다. 화면 위 「잔디밭 · 우주 정거장」 단추로 그 브라우저에서 바로 바꿔 볼 수 있고, 연구단지의 기본값은 `campus.json`의 `"map_theme": "lawn"`(또는 `"station"`)으로 정한다. 연구동 패널과 카드는 두 배경에서 같다([화면 계약](contract_campus_map.md#배경-테마)).
+
 ## 연구단지를 다른 컴퓨터로 옮길 때
 
 카드의 판은 파일 크기와 수정 시각(나노초)이다. 복사할 때 수정 시각이 바뀌거나 잘리면(`cp` 기본값, `tar`, 일부 공유 폴더) 모든 판단이 「이전 판」이 된다. 판단 기록은 남지만 카드는 다시 판단해야 한다. 옮길 때는 `rsync -a`처럼 수정 시각을 보존하는 방법을 쓰고, 옮긴 뒤 `campus.py cards --status handled`로 처리 대기 수가 그대로인지 확인한다.
 
 ## 정기 관측
 
-워크스페이스 변화 추이는 관측이 쌓여야 그려진다. 예약 실행은 대시보드 부처의 스크립트와 기록을 쓴다(예시: `Operations/scripts/run_scheduled_observation.sh`). cron 등록은 연구자의 승인 뒤에만 하고, 등록한 줄을 대시보드 부처 README에 적는다.
+워크스페이스 변화 추이는 관측이 쌓여야 그려진다. 예약 실행은 대시보드 부처의 스크립트와 기록을 쓴다(예시: `DataGovernance/scripts/run_scheduled_observation.sh`). cron 등록은 연구자의 승인 뒤에만 하고, 등록한 줄을 대시보드 부처 README에 적는다.
 
 ```cron
 # ResearchCraft_observe — 매시 정각
-0 * * * * cd /path/to/campus && python3 researchcraft/campus.py observe >> Operations/outputs/observations/observe_cron.log 2>&1
+0 * * * * cd /path/to/campus && python3 researchcraft/campus.py observe >> DataGovernance/outputs/observations/observe_cron.log 2>&1
 ```
 
 ## 카드를 만들기 전에: 자료 검토와 카드 설계서

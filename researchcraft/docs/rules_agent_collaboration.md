@@ -1,5 +1,7 @@
 # 규칙: 에이전트 협업과 인계
 
+> 원본: ResearchCraft (Jisoo Jung). 이 연구단지에서 고친 곳은 「연구단지 수정」 표시로 구분한다([구분 규칙](rules_origin_and_local_changes.md)).
+
 ResearchCraft 엔진 규약. 여러 에이전트(Codex·Claude 등)와 사람이 한 연구단지에서 일을 주고받는 방법이다.
 
 ## 전제

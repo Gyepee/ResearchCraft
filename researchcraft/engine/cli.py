@@ -54,6 +54,12 @@ def cmd_check(args):
         print(f"[{'오류' if f['level'] == 'error' else '주의'}] {f['path']} · {f['message']}")
     errors = sum(f['level'] == 'error' for f in found)
     print(f'오류 {errors}건 · 주의 {len(found) - errors}건')
+    marks = checks.local_marks()
+    if marks:
+        listed = ', '.join(f'{path}({count})' for path, count in marks)
+        print(f"[정보] 원본 규약 중 이 연구단지에서 고친 곳(「연구단지 수정」 표시) {sum(c for _, c in marks)}곳: {listed}")
+    else:
+        print('[정보] 원본 규약에 「연구단지 수정」 표시가 없습니다(원본 그대로이거나 표시 없이 고침 — engine-changes로 확인).')
     return 1 if errors else 0
 
 

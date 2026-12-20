@@ -1,5 +1,7 @@
 # 규칙: 파일과 폴더 이름
 
+> 원본: ResearchCraft (Jisoo Jung). 이 연구단지에서 고친 곳은 「연구단지 수정」 표시로 구분한다([구분 규칙](rules_origin_and_local_changes.md)).
+
 ResearchCraft 엔진 규약. 목표는 하나다: **이름만 보고 무엇이 들어 있는지 알 수 있게 한다.** `campus.py check`와 관측 때 쓰이는 규약 점검 카드가 이 규칙으로 후보를 찾는다(고치지는 않는다).
 
 ## 공통

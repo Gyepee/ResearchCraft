@@ -1,0 +1,2 @@
+dataset_id,subject_id,date,item_id,kind,location,format,version,producer_department,qc_status,eligibility,decided_on,source,note
+EX-001_2026-01-15_example_v1,EX-001,2026-01-15,example,example_recording,(예시 행. 실제 자료가 들어오면 지운다),csv,1,DataLibrary,example,undecided,,뼈대 예시,자료 한 건이 한 줄이 되는 모습을 보여 주는 예시

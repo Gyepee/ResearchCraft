@@ -145,6 +145,17 @@ def _run(root):
     except ValueError:
         pass
 
+    for doc in sorted((root / 'researchcraft' / 'docs').glob('*.md')):
+        third = doc.read_text(encoding='utf-8').split('\n')[2]
+        assert third.startswith('> 원본: ResearchCraft'), f'{doc.name}에 원본 표시 줄이 없음'
+    assert not checks.local_marks(root), '원본에 연구단지 수정 표시가 있음'
+    agents = root / 'AGENTS.md'
+    agents.write_text(agents.read_text(encoding='utf-8') + '\n> **[연구단지 수정 ' + '2026-01-02]** 이유: 시험\n', encoding='utf-8')
+    assert checks.local_marks(root) == [('AGENTS.md', 1)], checks.local_marks(root)
+
+    bad = dict(registry.load(root), map_theme='forest')
+    assert any('map_theme' in p['message'] for p in registry.validate(bad, root)), '잘못된 배경 테마가 통과함'
+
     assert server.allowed_file(root, registry.departments(registry.load(root)), '../etc/passwd') is None
     assert server.allowed_file(root, [central], f'{central}/outputs/review_records/decisions.jsonl') is None
     json.dumps(server.state(root), ensure_ascii=False)

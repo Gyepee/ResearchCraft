@@ -1,5 +1,7 @@
 # 안내: 용어와 온톨로지를 대화로 정하기
 
+> 원본: ResearchCraft (Jisoo Jung). 이 연구단지에서 고친 곳은 「연구단지 수정」 표시로 구분한다([구분 규칙](rules_origin_and_local_changes.md)).
+
 ResearchCraft 엔진 규약. 자주 쓰는 말과 뜻이 겹치는 말을 연구자와의 대화로 정리해, 모든 부처가 같은 이름으로 같은 것을 가리키게 한다.
 
 ## 어디에 두나

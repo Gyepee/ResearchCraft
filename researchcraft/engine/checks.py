@@ -152,3 +152,39 @@ def check_all(root=None, data=None):
         out += check_department(root, dept)
     out += check_ontology(root, data)
     return out
+
+
+# 원본 규약과 이 연구단지의 수정 구분(researchcraft/docs/rules_origin_and_local_changes.md)
+MARK = re.compile(r'\[연구단지 수정 \d{4}-\d{2}-\d{2}\]')
+MARK_SUFFIXES = {'.md', '.py', '.sh', '.js', '.css', '.html', '.json', '.txt', '.cff'}
+
+
+def origin_paths(root):
+    """원본 규약이 있는 경로: researchcraft/ENGINE_PATHS의 경로 + 각 부처의 AGENTS.md(원본에서 온 틀)."""
+    root = Path(root)
+    listed = root / 'researchcraft' / 'ENGINE_PATHS'
+    names = [l.strip() for l in listed.read_text(encoding='utf-8').splitlines()
+             if l.strip() and not l.startswith('#')] if listed.is_file() else ['researchcraft', 'AGENTS.md']
+    files = []
+    for name in names:
+        path = root / name
+        if path.is_dir():
+            files += [p for p in sorted(path.rglob('*')) if p.is_file() and p.suffix in MARK_SUFFIXES
+                      and not any(part in SKIP_DIRS for part in p.parts)]
+        elif path.is_file():
+            files.append(path)
+    for dept in registry.departments(registry.load(root)):
+        if (root / dept / 'AGENTS.md').is_file():
+            files.append(root / dept / 'AGENTS.md')
+    return files
+
+
+def local_marks(root=None):
+    """원본 규약 안의 「연구단지 수정」 표시: [(경로, 개수)]. git 없이 파일만 읽는다."""
+    root = Path(root or registry.root())
+    out = []
+    for path in origin_paths(root):
+        count = len(MARK.findall(path.read_text(encoding='utf-8', errors='replace')))
+        if count:
+            out.append((path.relative_to(root).as_posix(), count))
+    return out

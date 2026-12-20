@@ -4,7 +4,7 @@
 
 ## 시작할 때
 
-1. [연구 방향](docs/guide_research_direction.md)의 「현재 상태」와 [열린 결정](docs/questions_campus_setup.md)을 읽는다.
+1. [연구 방향](docs/guide_research_direction.md)의 「현재 상태」와 [열린 결정](docs/questions_campus_setup.md)을 읽는다. 미정·초안이 남아 있으면 연구자에게 오늘 정할 만한 질문 3~5개를 먼저 제안한다(목적 → 핵심 질문 → 용어 → 가설 → 실험 방법 순).
 2. [인계함](docs/log_handoffs.md)의 `open` 절과 `python researchcraft/campus.py cards --department Central --status handled`를 확인한다.
 
 ## 이 부처에서 지킬 일

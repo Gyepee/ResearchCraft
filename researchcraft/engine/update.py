@@ -159,7 +159,23 @@ def engine_changes():
         lines.append(f'원본 {base}와 같습니다. 고친 엔진 파일이 없습니다.')
         return ('\n'.join(lines), 0)
     if diff:
-        lines += ['## 고쳐 commit한 파일(원본과 비교)', '', '```', diff, '```', '',
+        from .checks import MARK
+        unmarked = []
+        for entry in diff.splitlines():
+            status, path = entry.split('\t', 1)
+            if status == 'D':
+                continue
+            added = [l for l in git('diff', base, 'HEAD', '--', path).splitlines()
+                     if l.startswith('+') and not l.startswith('+++')]
+            if not any(MARK.search(l) for l in added):
+                unmarked.append(path)
+        lines += ['## 고쳐 commit한 파일(원본과 비교)', '', '```', diff, '```', '']
+        if unmarked:
+            lines += ['## 「연구단지 수정」 표시 없이 고친 파일', '',
+                      '고친 자리에 `[연구단지 수정 YYYY-MM-DD] 이유` 표시를 더하세요'
+                      '(researchcraft/docs/rules_origin_and_local_changes.md).', '']
+            lines += [f'- {p}' for p in unmarked] + ['']
+        lines += [
                   '## 그 파일들을 바꾼 commit(건설 commit 이후)', '', '```']
         changed = [line.split('\t', 1)[1] for line in diff.splitlines()]
         root_commit = git('rev-list', '--max-parents=0', 'HEAD').split()

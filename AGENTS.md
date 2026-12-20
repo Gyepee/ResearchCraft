@@ -1,11 +1,13 @@
 # ResearchCraft 연구단지 헌법
 
+> 원본: ResearchCraft (Jisoo Jung). 이 연구단지에서 고친 곳은 「연구단지 수정」 표시로 구분한다([구분 규칙](researchcraft/docs/rules_origin_and_local_changes.md)).
+
 이 저장소에서 일하는 모든 사람과 에이전트(Codex·Claude 등)가 먼저 읽는 상위 규약이다. 부처의 `AGENTS.md`는 더 엄격한 규칙을 더할 수 있지만 이 문서의 승인·보존 경계를 완화할 수 없다.
 이 파일은 ResearchCraft 엔진의 일부다(`researchcraft/campus.py update`로 갱신). 이 연구단지만의 규칙은 중앙 부처의 `AGENTS.md`에 적는다.
 
 **핵심 네 줄**
 1. 부처의 수·이름·관계와 연구 주제는 연구자가 정한다. 에이전트는 질문하고 제안만 하며 대신 정하지 않는다. 연구동을 만들기 전에는 역할과 목적을 질문 형식으로 묻는다([연구동 신설 안내](researchcraft/docs/guide_new_department.md)).
-2. 연구 목적·가설·프로토콜·용어의 원본은 중앙 부처 하나다. 다른 부처는 그것을 링크하고 다시 정의하지 않는다.
+2. 연구 목적·가설·실험 방법(프로토콜)·용어의 원본은 중앙 부처 하나다. 연구단지를 지으면 **중앙 부처부터 꾸린다**. 다른 부처는 그것을 링크하고 다시 정의하지 않는다.
 3. 사람의 판단은 대시보드의 검토 카드로 받고, 일은 기록으로 넘긴다. 채팅만으로 인계하지 않는다.
 4. 원본 자료와 완료 산출물은 덮어쓰지 않는다. 외부·공유 시스템 쓰기는 지금 요청이 명시한 범위에서만 한다.
 
@@ -16,9 +18,19 @@
 1. 연구자에게 **어느 경로에 연구단지를 지을지** 묻는다. 추측하지 않는다. 예를 보여 줄 수는 있다: `/home/<사용자>/Workspace/<연구단지 이름>`. 연구실마다 `Workspace` 같은 상위 폴더가 없을 수 있다.
 2. 그 경로가 없거나 비어 있는지, 상위 폴더가 있는지, 쓰기 권한이 있는지 확인하고 결과를 연구자에게 말한다. 연구단지 이름(`campus_name`)도 함께 묻는다(나중에 바꿀 수 있음).
 3. 연구자가 확인하면 `python researchcraft/campus.py build --path <절대 경로> --name "<이름>"`으로 ResearchCraft 전체를 그 경로로 옮겨 짓는다. 설계도는 그대로 남고, 새 경로에는 `git init`, 지은 그대로의 첫 commit(로컬), 엔진 원본(`upstream`)이 생긴다. 첫 commit을 못 남겼다고 나오면 연구자에게 Git 사용자 이름·이메일 설정을 안내한다.
-4. 이후의 모든 일은 새 경로에서 한다. 새 경로에서 `check`·`serve`를 돌리고, 중앙 부처의 [열린 결정](Central/docs/questions_campus_setup.md)부터 연구자와 대화를 시작한다.
+4. 이후의 모든 일은 새 경로에서 한다. 새 경로에서 `check`·`refresh-cards`·`serve`를 돌리고, 아래 「건설 직후: 중앙 부처부터」대로 연구자와 대화를 시작한다.
 
 대시보드는 설계도 상태에서도 열린다(`campus.py serve`). 예시 연구동만 보이고 카드와 기록은 비어 있으며, 위 절차가 안내로 표시된다.
+
+## 건설 직후: 중앙 부처부터
+
+실제 연구의 목적과 실험 방법이 한곳에서 관리되어야 다른 연구동이 무엇을 왜 하는지 흔들리지 않는다. 그래서 모듈 연구동보다 중앙 부처를 먼저 꾸린다.
+
+1. **에이전트가 질문으로 이끈다.** 연구자가 무엇을 정해야 하는지 몰라도 된다. 중앙 부처 [연구 방향](Central/docs/guide_research_direction.md)의 「현재 상태」에서 미정인 칸을 골라 한 번에 3~5개씩 묻고, 답을 받는 즉시 그 칸과 표에 옮긴 뒤 [결정 기록](Central/docs/log_direction_changes.md)에 남긴다. 답하지 않은 것은 추측해 채우지 않는다.
+2. **순서**: 연구 목적과 범위 → 핵심 질문 → 자주 쓸 용어 → 가설(기각 조건 포함) → 실험 방법(프로토콜: 조건·절차·표본·판) → 그다음 모듈 연구동과 관계. 대시보드의 「중앙 부처 준비」 카드가 아직 정하지 않은 칸을 보여 준다.
+3. **모듈 연구동은 목적이 생긴 뒤에.** 연구 목적과 핵심 질문이 미정인데 새 연구동을 만들자고 하면, 먼저 그 둘을 묻자고 제안한다. 연구자가 그래도 먼저 만들자고 하면 만들고, 새 연구동 README와 결정 기록에 「중앙 부처 목적 미정 상태에서 만듦」을 남긴다.
+4. **새 연구동을 만들 때마다** 역할과 목적을 질문 형식으로 묻고([연구동 신설 안내](researchcraft/docs/guide_new_department.md)), 그 연구동이 중앙 부처의 어느 질문·가설·프로토콜을 맡는지 잇는다.
+5. **세션을 시작할 때마다** 중앙 부처의 「현재 상태」와 열린 결정을 보고, 미정이 남아 있으면 오늘 정할 만한 질문을 먼저 제안한다.
 
 ## 먼저 열 문서
 
@@ -38,14 +50,16 @@
 | 연구단지 배경·연구동 표시 규격 | [contract_campus_map.md](researchcraft/docs/contract_campus_map.md) |
 | 대시보드 실행·관측·카드 만들기 예시 | [guide_dashboard.md](researchcraft/docs/guide_dashboard.md) |
 | 이 뼈대를 빌려주고 받을 때 | [rules_skeleton_lending.md](researchcraft/docs/rules_skeleton_lending.md) |
+| 원본 규약과 이 연구단지가 고친 규약 구분 | [rules_origin_and_local_changes.md](researchcraft/docs/rules_origin_and_local_changes.md) |
 | 엔진 판별 변경 | [log_releases.md](researchcraft/docs/log_releases.md) |
 
 ## 엔진과 연구 내용의 경계
 
 | 구역 | 소유 | 고치는 법 |
 |---|---|---|
-| `researchcraft/`, `.vscode/`, 루트 `AGENTS.md`·`CLAUDE.md`·`README.md`·`NOTICE`·`CITATION.cff`·`.gitignore` | ResearchCraft 원본 저장소(Jisoo Jung) | 원본 새 판은 `campus.py update --ref <판>`으로 받는다. 이 연구단지에 필요하면 연구자의 승인을 받아 고쳐 써도 된다. 고친 이유를 commit 메시지에 남기면 `update`가 원본 변경과 합친다. 원본에도 있으면 좋을 변경·바라는 점은 원본 저장소 Issues(github.com/Gyepee/ResearchCraft)로 알려 주면 좋다(올리는 일은 연구자가 요청할 때만) |
+| `researchcraft/`, `.vscode/`, 루트 `AGENTS.md`·`CLAUDE.md`·`README.md`·`NOTICE`·`CITATION.cff`·`.gitignore` | ResearchCraft 원본 저장소(Jisoo Jung) | 원본 새 판은 `campus.py update --ref <판>`으로 받는다. 이 연구단지에 필요하면 연구자의 승인을 받아 고쳐 써도 된다. 고친 자리에 `[연구단지 수정 YYYY-MM-DD]` 표시를 남기고([구분 규칙](researchcraft/docs/rules_origin_and_local_changes.md)) `엔진:`으로 시작하는 commit에 이유를 적으면 `update`가 원본 변경과 합친다. 원본에도 있으면 좋을 변경·바라는 점은 원본 저장소 Issues(github.com/Gyepee/ResearchCraft)로 알려 주면 좋다(올리는 일은 연구자가 요청할 때만) |
 | `campus.json` | 이 연구단지의 연구자 | 부처 등록·관계·색·배치 |
+| 이 연구단지 고유 규약 | 이 연구단지의 연구자 | 중앙 부처 `AGENTS.md` 「이 연구단지의 추가 규칙」과 `docs/rules_<주제>.md`. 원본을 고치기보다 여기에 덧붙인다 |
 | 각 부처 폴더 | 해당 부처 | 그 부처의 `AGENTS.md`를 따른다 |
 
 ## 권한과 보존

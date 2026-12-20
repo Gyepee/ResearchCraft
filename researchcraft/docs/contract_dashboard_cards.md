@@ -1,5 +1,7 @@
 # 계약: 대시보드 검토 카드
 
+> 원본: ResearchCraft (Jisoo Jung). 이 연구단지에서 고친 곳은 「연구단지 수정」 표시로 구분한다([구분 규칙](rules_origin_and_local_changes.md)).
+
 ResearchCraft 엔진 규격 `campus_card/1`. 대시보드는 각 부처가 이 형식으로 남긴 카드만 읽어 「생성 완료」·「검토 필요」·「처리 대기」·「처리 끝」 목록을 만든다. 실험실 연구단지의 `dashboard_card/1`(2026-12-02 결정)을 연구 주제와 무관한 신원으로 일반화한 것이다.
 
 ## 위치

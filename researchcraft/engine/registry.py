@@ -51,6 +51,8 @@ def validate(data, base):
             add(f'등록된 부처 폴더 `{folder}`가 없습니다')
         if not dept.get('label') or not dept.get('role'):
             add(f'`{folder}`: label(화면 이름)과 role(한 줄 역할)이 필요합니다')
+    if data.get('map_theme', 'lawn') not in ('lawn', 'station'):
+        add('map_theme은 lawn(잔디밭) 또는 station(우주 정거장)입니다')
     port = data.get('dashboard_port', 8780)
     if not isinstance(port, int) or not 1024 <= port <= 65535:
         add('dashboard_port는 1024~65535 사이의 정수입니다')

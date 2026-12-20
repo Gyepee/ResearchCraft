@@ -142,17 +142,49 @@ function layout() {
   for (const d of order) {
     let slot = d.slot;
     if (!slot) { slot = free.shift(); if (!slot) { slot = [(extra - 4) % 3, Math.floor((extra - 4) / 3) + 4]; extra++; } }
-    place[d.folder] = {x: 230 + slot[0] * 490, y: 110 + slot[1] * 220};
+    place[d.folder] = {x: 230 + slot[0] * 490, y: 110 + slot[1] * ROW_STEP};
   }
   return place;
 }
+// 연결선: 길과 같은 경로(campusRoute)를 따르되 두 패널의 테두리에서 끊는다. 이름표는 가장 긴 구간의 가운데.
 function edgePath(a, b) {
-  if (a.x === b.x) { const down = b.y > a.y; const y1 = down ? a.y + 90 : a.y - 70, y2 = down ? b.y - 70 : b.y + 90; return {path: `M${a.x} ${y1}V${y2}`, lx: a.x, ly: (y1 + y2) / 2}; }
-  if (a.y === b.y) { const right = b.x > a.x; const x1 = right ? a.x + 145 : a.x - 145, x2 = right ? b.x - 145 : b.x + 145; return {path: `M${x1} ${a.y}H${x2}`, lx: (x1 + x2) / 2, ly: a.y}; }
-  const right = b.x > a.x, down = b.y > a.y;
-  const x1 = right ? a.x + 145 : a.x - 145, y2 = down ? b.y - 70 : b.y + 90, r = 12;
-  const cx = b.x - (right ? r : -r), cy = a.y + (down ? r : -r);
-  return {path: `M${x1} ${a.y}H${cx}Q${b.x} ${a.y} ${b.x} ${cy}V${y2}`, lx: (x1 + b.x) / 2, ly: a.y};
+  const pts = campusRoute(a, b).map(p => [...p]);
+  const trim = (p, q) => {               // p(연구동 가운데)에서 q 쪽으로 패널 테두리까지 옮긴다
+    if (p[1] === q[1]) p[0] += q[0] > p[0] ? 145 : -145;
+    else p[1] += q[1] > p[1] ? 90 : -70;
+  };
+  trim(pts[0], pts[1]);
+  trim(pts[pts.length - 1], pts[pts.length - 2]);
+  // 이름표 후보: 긴 구간부터, 구간의 가운데·1/3·2/3 지점
+  const spots = [];
+  pts.slice(0, -1).map((p, i) => [p, pts[i + 1]]).sort((u, v) => (Math.abs(v[1][0] - v[0][0]) + Math.abs(v[1][1] - v[0][1])) - (Math.abs(u[1][0] - u[0][0]) + Math.abs(u[1][1] - u[0][1])))
+    .forEach(([p, q]) => [.5, .33, .67].forEach(t => spots.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, p[0] === q[0]])));
+  return {path: routePath(pts), pts, spots, lx: spots[0][0], ly: spots[0][1]};
+}
+// 이름표 자리: 다른 이름표·연구동 패널·다른 연결선과 겹치지 않는 첫 후보(모두 겹치면 첫 후보).
+// 세로 구간에서는 선 옆(왼쪽·오른쪽)도 후보로 본다.
+function placeLabels(edges, place) {
+  const boxes = Object.values(place).map(p => [p.x - 150, p.y - 75, p.x + 150, p.y + 95]);
+  const hit = (b, c) => b[0] < c[2] && c[0] < b[2] && b[1] < c[3] && c[1] < b[3];
+  const lines = edges.map(e => e.pts.slice(0, -1).map((p, i) => {
+    const q = e.pts[i + 1];
+    return [Math.min(p[0], q[0]) - 3, Math.min(p[1], q[1]) - 3, Math.max(p[0], q[0]) + 3, Math.max(p[1], q[1]) + 3];
+  }));
+  edges.forEach((e, k) => {
+    const w = Math.max(70, e.label.length * 11 + 24);
+    const box = ([x, y]) => [x - w / 2 - 4, y - 16, x + w / 2 + 4, y + 16];
+    const others = lines.filter((_, j) => j !== k).flat();
+    const candidates = [];
+    e.spots.forEach(([x, y, vertical]) => {
+      candidates.push([x, y]);
+      if (vertical) candidates.push([x + w / 2 + 10, y], [x - w / 2 - 10, y]);
+    });
+    const free = c => !boxes.some(b => hit(b, box(c))) && !others.some(b => hit(b, box(c)));
+    const pick = candidates.find(free) || candidates.find(c => !boxes.some(b => hit(b, box(c)))) || candidates[0];
+    [e.lx, e.ly] = pick;
+    boxes.push(box(pick));
+  });
+  return edges;
 }
 function snapshotAt() {
   if (!state.history.length) return null;
@@ -163,12 +195,23 @@ function deptCounts(folder) {
   const n = s => mine.filter(c => c.state === s).length;
   return {review: n('needs_review'), handled: n('handled'), complete: n('complete'), resolved: n('resolved')};
 }
+function mapTheme() {
+  const chosen = localStorage.getItem('rc-map-theme');
+  return CAMPUS_THEMES[chosen] ? chosen : CAMPUS_THEMES[state.campus.map_theme] ? state.campus.map_theme : 'lawn';
+}
+function renderThemeButtons() {
+  const theme = mapTheme();
+  $('map-theme').innerHTML = Object.entries(MAP_THEMES).map(([key, name]) => `<button data-map-theme="${key}" class="${key === theme ? 'active' : ''}" aria-pressed="${key === theme}">${name}</button>`).join('');
+  $('legend-alert').innerHTML = `<i class="legend-dot" style="background:${CAMPUS_THEMES[theme].alertColor}"></i>${CAMPUS_THEMES[theme].alertLegend}`;
+}
 function renderCampus() {
   const place = layout();
   const depts = state.campus.departments;
-  const height = Math.max(560, ...Object.values(place).map(p => p.y + 150));
+  const theme = mapTheme(), T = CAMPUS_THEMES[theme];
+  const height = campusHeight(place);
+  renderThemeButtons();
   const snap = snapshotAt();
-  const edges = (state.campus.relations || []).filter(r => place[r.from] && place[r.to]).map(r => ({...r, ...edgePath(place[r.from], place[r.to])}));
+  const edges = placeLabels((state.campus.relations || []).filter(r => place[r.from] && place[r.to]).map(r => ({...r, ...edgePath(place[r.from], place[r.to])})), place);
   const markup = edges.map(e => {
     const width = Math.max(70, e.label.length * 11 + 24);
     return `<g class="campus-connection"><title>${esc(e.from + ' → ' + e.to + ' · ' + e.label)}</title><path d="${e.path}" class="flow-edge ${e.kind === 'reference' ? 'reference' : ''}" marker-end="url(#${e.kind === 'reference' ? 'reference-head' : 'flow-head'})"/><g class="edge-caption" transform="translate(${e.lx},${e.ly})"><rect x="${-width / 2}" y="-13" width="${width}" height="26" rx="9"/><text class="edge-label" text-anchor="middle" dominant-baseline="central">${esc(e.label)}</text></g></g>`;
@@ -179,10 +222,14 @@ function renderCampus() {
     const flag = s.review ? '검토 필요 ' + s.review + (s.handled ? ' · 처리 대기 ' + s.handled : '') : s.handled ? '처리 대기 ' + s.handled : s.complete ? '생성 완료 ' + s.complete : '카드 없음';
     const tone = s.review ? '#b67219' : s.handled ? '#7a5a00' : s.complete ? '#188775' : '#6e849a';
     const folders = Object.entries(i?.by_folder || {}).sort((a, b) => b[1] - a[1]).slice(0, 2);
+    // 미관측: 파일 수·용량 집계(observe)가 아직 없거나, 고른 시점의 관측에 이 연구동이 없을 때
+    const unobserved = !state.history.length ? ['아직 관측 전', '「지금 관측」 누르기'] : ['이 시점 기록 없음', '「지금 관측」 누르기'];
+    const unobservedTitle = i ? '' : '\n미관측: ' + (!state.history.length ? '이 연구동의 파일 수·용량을 아직 집계하지 않았습니다.' : '고른 시점의 관측에 이 연구동이 없습니다(그 뒤에 생겼거나 등록이 바뀜).') + ' 위의 「지금 관측」을 누르면 지금 상태를 집계합니다.';
     const open = drawerDept === d.folder && $('department-drawer').classList.contains('open');
-    return `<g class="campus-node ${open ? 'selected' : ''} ${s.review >= 10 ? 'review-overload' : ''}" transform="translate(${p.x},${p.y})" role="button" tabindex="0" data-building="${esc(d.folder)}" aria-label="${esc(d.folder + ' ' + d.label + ', ' + flag)}. 상세 보기"><title>${esc(d.label)}\n${esc(d.role)}${s.review >= 10 ? '\n검토 누적 경고: ' + s.review + '건. 불꽃은 검토 필요 10건 이상을 뜻합니다.' : ''}\n클릭하면 상세 자료를 확인할 수 있습니다.</title><rect class="node-shadow" x="-143" y="-65" width="290" height="160" rx="14"/><rect class="node-panel" x="-145" y="-70" width="290" height="160" rx="14"/><path d="M-129 -69H129" stroke="${esc(d.color || '#6e849a')}" stroke-width="3" opacity=".6"/>${building(d.color || '#6e849a')}${reviewFire(s.review)}<text class="node-title" x="-50" y="-40">${esc(d.folder)}</text><text class="node-role" x="-50" y="-18">${esc(d.label)}</text><line x1="-125" x2="125" y1="12" y2="12" stroke="#e4e9de"/><line x1="10" x2="10" y1="22" y2="82" stroke="#e4e9de"/><text class="node-value" x="-125" y="37">${i ? fmt(i.files) + '개 · ' + size(i.bytes) : '미관측'}</text>${folders.map(([k, v], n) => `<text class="node-role" x="-125" y="${57 + n * 18}">${esc(k + ' ' + fmt(v))}</text>`).join('')}<circle cx="27" cy="32" r="4" fill="${tone}"/><text class="node-flag" x="36" y="37" fill="${tone}">${esc(flag)}</text><text class="node-git" x="23" y="57">${esc((d.role || '').slice(0, 16) + ((d.role || '').length > 16 ? '…' : ''))}</text></g>${pending ? `<g class="output-count" transform="translate(${p.x + 130},${p.y - 63})" role="button" tabindex="0" data-output-department="${esc(d.folder)}" aria-label="${esc(d.folder)} 검토 ${pending}건 보기"><path class="output-shadow" d="${reviewBubble()}" transform="translate(3 4)"/><path class="output-bubble" d="${reviewBubble()}"/><path class="output-highlight" d="M-21-13H20V-10H-21Z"/><text y="1" dominant-baseline="central" text-anchor="middle">${pending}</text></g>` : ''}`;
+    return `<g class="campus-node ${open ? 'selected' : ''} ${s.review >= 10 ? 'review-overload' : ''}" transform="translate(${p.x},${p.y})" role="button" tabindex="0" data-building="${esc(d.folder)}" aria-label="${esc(d.folder + ' ' + d.label + ', ' + flag)}. 상세 보기"><title>${esc(d.label)}\n${esc(d.role)}${s.review >= 10 ? '\n검토 누적 경고: ' + s.review + '건. 불꽃은 검토 필요 10건 이상을 뜻합니다.' : ''}${unobservedTitle}\n클릭하면 상세 자료를 확인할 수 있습니다.</title><rect class="node-shadow" x="-143" y="-65" width="290" height="160" rx="14"/><rect class="node-panel" x="-145" y="-70" width="290" height="160" rx="14"/><path d="M-129 -69H129" stroke="${esc(d.color || '#6e849a')}" stroke-width="3" opacity=".6"/>${T.building(d.color || '#6e849a')}${T.alert(s.review)}<text class="node-title" x="-50" y="-40">${esc(d.folder)}</text><text class="node-role" x="-50" y="-18">${esc(d.label)}</text><line x1="-125" x2="125" y1="12" y2="12" stroke="#e4e9de"/><line x1="10" x2="10" y1="22" y2="82" stroke="#e4e9de"/><text class="node-value" x="-125" y="37">${i ? fmt(i.files) + '개 · ' + size(i.bytes) : '미관측'}</text>${(i ? folders.map(([k, v]) => k + ' ' + fmt(v)) : unobserved).map((t, n) => `<text class="node-role" x="-125" y="${57 + n * 18}">${esc(t)}</text>`).join('')}<circle cx="27" cy="32" r="4" fill="${tone}"/><text class="node-flag" x="36" y="37" fill="${tone}">${esc(flag)}</text><text class="node-git" x="23" y="57">${esc((d.role || '').slice(0, 16) + ((d.role || '').length > 16 ? '…' : ''))}</text></g>${pending ? `<g class="output-count" transform="translate(${p.x + 130},${p.y - 63})" role="button" tabindex="0" data-output-department="${esc(d.folder)}" aria-label="${esc(d.folder)} 검토 ${pending}건 보기"><path class="output-shadow" d="${reviewBubble()}" transform="translate(3 4)"/><path class="output-bubble" d="${reviewBubble()}"/><path class="output-highlight" d="M-21-13H20V-10H-21Z"/><text y="1" dominant-baseline="central" text-anchor="middle">${pending}</text></g>` : ''}`;
   }).join('');
-  $('campus-map').innerHTML = `<svg viewBox="0 0 1440 ${height}" aria-label="부처 관계망"><defs>${campusDefs()}</defs><rect width="1440" height="${height}" fill="#e6edda"/>${campusLandscape()}${campusRoads(edges)}${markup}${nodes}</svg>`;
+  $('campus-map').classList.toggle('theme-station', theme === 'station');
+  $('campus-map').innerHTML = `<svg viewBox="0 0 1440 ${height}" aria-label="부처 관계망 · 배경 ${MAP_THEMES[theme]}"><defs>${T.defs()}</defs>${T.scene(place, height, state.campus.relations)}${markup}${nodes}</svg>`;
   const host = $('campus-map');
   host.querySelectorAll('[data-building]').forEach(n => { n.onclick = () => openDepartment(n.dataset.building); n.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDepartment(n.dataset.building); } }; });
   host.querySelectorAll('[data-output-department]').forEach(n => { n.onclick = () => showDepartment(n.dataset.outputDepartment, deptCounts(n.dataset.outputDepartment).review ? 'needs_review' : 'handled'); });
@@ -464,6 +511,12 @@ document.addEventListener('click', event => {
   $('viewer-raw').href = target.dataset.view;
   $('viewer-frame').src = target.dataset.view;
   $('viewer').showModal();
+});
+$('map-theme').addEventListener('click', event => {
+  const button = event.target.closest('[data-map-theme]');
+  if (!button) return;
+  localStorage.setItem('rc-map-theme', button.dataset.mapTheme);   // 이 브라우저에서만 바뀐다. 연구단지 기본값은 campus.json의 map_theme
+  renderCampus();
 });
 $('viewer-close').onclick = () => { $('viewer').close(); $('viewer-frame').src = 'about:blank'; };
 $('drawer-close').onclick = closeDepartment;

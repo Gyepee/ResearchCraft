@@ -2,6 +2,7 @@
   "campus_name": "ResearchCraft 연구단지",
   "status": "blueprint",
   "dashboard_port": 8780,
+  "map_theme": "lawn",
   "departments": [
     {
       "folder": "Central",
@@ -11,18 +12,43 @@
       "color": "#446d5c",
       "card_producers": [
         {
-          "tool": "direction_review",
+          "tool": "central_setup · direction_review",
           "command": "python Central/scripts/write_direction_cards.py"
         }
+      ],
+      "slot": [
+        1,
+        0
       ]
     },
     {
-      "folder": "Operations",
-      "label": "운영 부처",
-      "role": "대시보드·카드 판단 기록·관측·규약 점검",
+      "folder": "DataGovernance",
+      "label": "데이터 거버넌스",
+      "role": "자료 찾기·읽기의 공통 시작점, 보존·쓰기 규칙, 대시보드·판단 기록",
       "kind": "dashboard",
       "color": "#5f8b8b",
-      "card_producers": []
+      "card_producers": [],
+      "slot": [
+        1,
+        1
+      ]
+    },
+    {
+      "folder": "DataLibrary",
+      "label": "데이터 라이브러리",
+      "role": "여러 부처가 함께 읽는 자료와 그 목록. 연구자의 자료 방식에 맞춰 짓는다",
+      "kind": "module",
+      "color": "#b08a4f",
+      "slot": [
+        0,
+        1
+      ],
+      "card_producers": [
+        {
+          "tool": "dataset_catalog",
+          "command": "python DataLibrary/scripts/check_dataset_catalog.py"
+        }
+      ]
     },
     {
       "folder": "EmptyModule",
@@ -30,15 +56,31 @@
       "role": "새 부처의 출발점. 이름·역할은 연구자가 정한다",
       "kind": "module",
       "color": "#7f9e62",
-      "card_producers": []
+      "card_producers": [],
+      "slot": [
+        0,
+        0
+      ]
     }
   ],
   "relations": [
     {
       "from": "Central",
-      "to": "Operations",
+      "to": "DataGovernance",
       "label": "규약·카드 계약 참조",
       "kind": "reference"
+    },
+    {
+      "from": "DataGovernance",
+      "to": "DataLibrary",
+      "label": "보존·접근 규칙",
+      "kind": "reference"
+    },
+    {
+      "from": "DataLibrary",
+      "to": "EmptyModule",
+      "label": "분석용 자료",
+      "kind": "flow"
     }
   ]
 }

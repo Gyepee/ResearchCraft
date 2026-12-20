@@ -1,6 +1,18 @@
 # 기록: ResearchCraft 판별 변경
 
+> 원본: ResearchCraft (Jisoo Jung). 이 연구단지에서 고친 곳은 「연구단지 수정」 표시로 구분한다([구분 규칙](rules_origin_and_local_changes.md)).
+
 새 판은 위에 추가한다. 형식: 판 · 날짜 · 바뀐 점 · 빌려 간 쪽이 할 일 · 호환.
+
+## v0.1.0-beta.4 · 2026-12-20
+
+- 원본과 이 연구단지의 구분: 새 규칙 [rules_origin_and_local_changes.md](rules_origin_and_local_changes.md). 원본 규약 문서 첫머리에 「원본: ResearchCraft (Jisoo Jung)」 표시, 고친 곳에는 `[연구단지 수정 YYYY-MM-DD]` 표시. `check`가 수정 표시 목록을, `engine-changes`가 표시 없이 고친 파일을 알려 준다.
+- 중앙 부처부터: 헌법에 「건설 직후: 중앙 부처부터」 절. 열린 결정을 연구(목적·질문·용어·가설·실험 방법) → 구조 → 운영 순서로 바꿨다. 새 연구동 신설 전에 중앙 부처 상태를 확인하는 0단계. 「중앙 부처 준비」 검토 카드(`central_setup`)가 아직 정하지 않은 칸을 대시보드에 보여 준다. 연구 방향 안내에 「실험 방법(프로토콜) 관리」 절, 중앙 부처 README에 「연구와 실험 방법 먼저 찾기」 표.
+- 예시 부처 네 개: `Central`, `DataGovernance`(예전 `Operations`: 대시보드에 더해 자료 찾기·읽기의 시작점과 보존·쓰기 규칙), 새 `DataLibrary`(함께 읽는 자료와 자료 목록. 연구자의 자료 방식 — 파일·DB·클라우드 — 에 맞춰 짓는다. 목록 계약·읽기 코드·점검 카드 포함), `EmptyModule`.
+- 이름: 폴더 이름은 고정 ID, 화면 이름은 `label`로 언제든 바꾼다([구조 규칙](rules_campus_structure.md#이름-폴더-이름은-id-화면-이름은-label)).
+- 화면: 배경 테마 두 가지(잔디밭·우주 정거장)를 `campus.json`의 `map_theme`과 화면 단추로 고른다. 연구동은 두 테마 모두 빌딩. 길은 관계가 있는 두 연구동만 잇고, 길과 연결선은 연구동 사이 틈으로만 돌아가 다른 연구동 밑을 지나지 않는다. 이름표는 다른 이름표·연구동·선과 겹치지 않는 자리에 둔다. 행 간격 220 → 240. 「미관측」 연구동에 이유와 할 일을 표시한다.
+- 빌려 간 쪽이 할 일: `update --ref v0.1.0-beta.4`. 예시 부처는 엔진이 아니므로 바뀌지 않는다. 새 예시가 필요하면 원본 저장소의 `DataGovernance/`·`DataLibrary/`를 참고해 `new-department`로 만든다. 중앙 부처에 「중앙 부처 준비」 카드를 쓰려면 원본의 `Central/scripts/write_direction_cards.py`를 참고한다.
+- 호환: 카드·판단 기록 형식은 그대로다. `campus.json`에 `map_theme`이 없으면 잔디밭.
 
 ## v0.1.0-beta.3 · 2026-12-20
 
