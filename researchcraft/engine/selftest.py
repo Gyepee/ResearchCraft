@@ -155,7 +155,52 @@ def _run(root):
 
     bad = dict(registry.load(root), map_theme='forest')
     assert any('map_theme' in p['message'] for p in registry.validate(bad, root)), '잘못된 배경 테마가 통과함'
+    _map_cases(root)
+    _build_step_cards(root, central)
 
     assert server.allowed_file(root, registry.departments(registry.load(root)), '../etc/passwd') is None
     assert server.allowed_file(root, [central], f'{central}/outputs/review_records/decisions.jsonl') is None
     json.dumps(server.state(root), ensure_ascii=False)
+
+
+def _map_cases(root):
+    """관계망 점검(campus_map): 확인 전 관계는 길이 없고, 흔한 실수는 오류·주의로 잡힌다."""
+    from . import campus_map
+    base = registry.load(root)
+    depts = [dict(d) for d in base['departments']]
+    a, b, c = depts[0]['folder'], depts[1]['folder'], depts[2]['folder']
+
+    def problems(relations, departments=None):
+        data = dict(base, departments=departments or depts, relations=relations)
+        return campus_map.analyze(data)
+
+    edges, found = problems([{'from': a, 'to': b, 'kind': 'flow'}, {'from': b, 'to': c, 'kind': 'flow', 'status': 'proposed'}])
+    assert [(e['from'], e['to']) for e in edges] == [(a, b)], '확인 전(proposed) 관계에 길이 생김'
+    assert not [p for p in found if p['level'] != 'info'], f'이름표 없는 관계가 문제로 잡힘: {found}'
+    _, found = problems([{'from': a, 'to': b, 'kind': 'flow'}, {'from': b, 'to': a, 'kind': 'reference'}])
+    assert any(p['level'] == 'warning' and '같은 두 연구동' in p['message'] for p in found), '겹친 관계를 못 잡음'
+    _, found = problems([{'from': a, 'to': b, 'kind': 'flow', 'label': '아주 긴 이름표가 붙은 관계 설명입니다'}])
+    assert any('자입니다' in p['message'] for p in found), '긴 이름표를 못 잡음'
+    _, found = problems([{'from': a, 'to': a, 'kind': 'flow'}])
+    assert any(p['level'] == 'error' for p in found), '자기 자신을 잇는 관계를 못 잡음'
+    crowded = [dict(d, slot=[0, 0]) if d['folder'] in (a, b) else d for d in depts]
+    _, found = problems([], crowded)
+    assert any(p['level'] == 'error' and '같은 칸' in p['message'] for p in found), '겹친 칸을 못 잡음'
+    row = [dict(d, slot=[i % 3, i // 3]) for i, d in enumerate(depts)]
+    _, found = problems([{'from': row[0]['folder'], 'to': row[2]['folder'], 'kind': 'flow'}], row)
+    assert not [p for p in found if p['level'] == 'error'], f'떨어진 두 연구동의 길이 다른 연구동 밑을 지남: {found}'
+    bad = dict(base, relations=[{'from': a, 'to': b, 'kind': 'flow', 'status': 'maybe'}])
+    assert any('status' in p['message'] for p in registry.validate(bad, root)), '잘못된 관계 status가 통과함'
+
+
+def _build_step_cards(root, central):
+    """건설 단계 카드: 처음에는 1단계 카드 한 장만, 검토 필요로."""
+    import subprocess
+    import sys
+    script = root / central / 'scripts' / 'write_direction_cards.py'
+    if not script.is_file():
+        return
+    subprocess.run([sys.executable, str(script)], check=True, capture_output=True)
+    steps = sorted((root / central / 'outputs' / 'dashboard_cards' / 'central_setup').glob('build_step*/card.json'))
+    assert [p.parent.name for p in steps] == ['build_step1'], [p.parent.name for p in steps]
+    assert json.loads(steps[0].read_text(encoding='utf-8'))['status'] == 'needs_review'

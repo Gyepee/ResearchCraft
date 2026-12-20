@@ -63,6 +63,35 @@ def cmd_check(args):
     return 1 if errors else 0
 
 
+def cmd_map_check(args):
+    from . import campus_map
+    data = registry.load()
+    edges, problems = campus_map.analyze(data)
+    word = {'error': '오류', 'warning': '주의', 'info': '참고'}
+    for p in problems:
+        print(f"[{word[p['level']]}] {p['message']}")
+    errors = sum(p['level'] == 'error' for p in problems)
+    warnings = sum(p['level'] == 'warning' for p in problems)
+    proposed = [r for r in data.get('relations', []) if r.get('status') == 'proposed']
+    print(f"관계망: 연구동 {len(data.get('departments', []))} · 길 {len(edges)} · 오류 {errors}건 · 주의 {warnings}건"
+          + (f" · 확인 전 관계 {len(proposed)}건(길 없음)" if proposed else ''))
+    if args.suggest:
+        best, best_score = campus_map.suggest(data)
+        now = {d['folder']: d.get('slot') for d in data['departments']}
+        place = campus_map.layout(data['departments'])
+        current = {f: [(x - 230) // 490, (y - campus_map.TOP_Y) // campus_map.ROW_STEP] for f, (x, y) in place.items()}
+        moves = [(d['folder'], current[d['folder']], d['slot']) for d in best['departments'] if d['slot'] != current[d['folder']]]
+        if not moves:
+            print('지금 배치보다 나은 배치를 찾지 못했습니다.')
+        else:
+            _, after = campus_map.analyze(best)
+            print(f"제안 배치(campus.json은 고치지 않았습니다. 연구자에게 확인받은 뒤 각 부처에 \"slot\"을 적으세요) · "
+                  f"제안 뒤 오류 {sum(p['level'] == 'error' for p in after)}건 · 주의 {sum(p['level'] == 'warning' for p in after)}건:")
+            for folder, old, new in moves:
+                print(f'  {folder}: {old} → {new}' + ('' if now.get(folder) else ' (지금은 자동 배치)'))
+    return 1 if errors else 0
+
+
 def cmd_refresh_cards(args):
     data = registry.load()
     status = 0
@@ -114,6 +143,8 @@ def build_parser():
     p.add_argument('target', help='자료 폴더 또는 파일')
     p.add_argument('--output', help='결과 md 경로(예: SignalAnalysis/docs/facts_raw_recordings_format.md). 이미 있으면 쓰지 않는다')
     sub.add_parser('version', help='엔진 판 번호')
+    p = sub.add_parser('map-check', help='관계망(연구동 배치·길·이름표) 미관 점검. --suggest는 문제가 적은 배치 제안')
+    p.add_argument('--suggest', action='store_true')
     sub.add_parser('engine-changes', help='이 연구단지에서 원본과 다르게 고친 엔진 파일과 commit(읽기만)')
     p = sub.add_parser('update', help='원본 저장소의 정해진 판에서 엔진 파일만 받아 온다')
     p.add_argument('--ref', required=True, help='태그(예: v0.2.0) 또는 upstream/main')
@@ -178,6 +209,8 @@ def main(argv=None):
             print(text)
     elif args.command == 'version':
         print('ResearchCraft ' + update.current_version())
+    elif args.command == 'map-check':
+        sys.exit(cmd_map_check(args))
     elif args.command == 'engine-changes':
         text, code = update.engine_changes()
         print(text)

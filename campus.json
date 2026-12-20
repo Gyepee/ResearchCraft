@@ -80,7 +80,8 @@
       "from": "DataLibrary",
       "to": "EmptyModule",
       "label": "분석용 자료",
-      "kind": "flow"
+      "kind": "flow",
+      "status": "proposed"
     }
   ]
 }

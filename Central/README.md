@@ -24,8 +24,8 @@
 |---|---|
 | 입력 | 연구자와의 대화, 각 부처의 결과 카드와 인계 절 |
 | 출력 | [연구 방향](docs/guide_research_direction.md), [가설 표](docs/research_hypotheses.csv), [프로토콜 표](docs/research_protocols.csv), [메인 온톨로지](docs/ontology_terms.csv), [결정 기록](docs/log_direction_changes.md) |
-| 실행 진입점 | `python Central/scripts/write_direction_cards.py` — 중앙 부처 준비 상태와 초안(`draft`) 가설·프로토콜을 검토 카드로 올린다 |
-| 검토 카드 | `central_setup`(연구 방향 「현재 상태」에 남은 미정·초안), `direction_review`(가설·프로토콜 초안). `campus.json`의 `card_producers`에 등록됨 |
+| 실행 진입점 | `python Central/scripts/write_direction_cards.py` — 건설 단계 카드와 초안(`draft`) 가설·프로토콜을 검토 카드로 올린다 |
+| 검토 카드 | `central_setup`(건설 단계 카드 「건설 n/8 · …」: 연구 방향 「현재 상태」를 위에서부터 한 단계씩, 지금 단계 하나만 검토 필요), `direction_review`(가설·프로토콜 초안). `campus.json`의 `card_producers`에 등록됨 |
 | 열린 결정 | [docs/questions_campus_setup.md](docs/questions_campus_setup.md) |
 | 받은 인계 | [docs/log_handoffs.md](docs/log_handoffs.md) |
 

@@ -151,6 +151,9 @@ def check_all(root=None, data=None):
     for dept in registry.departments(data):
         out += check_department(root, dept)
     out += check_ontology(root, data)
+    from . import campus_map
+    if not [f for f in out if f['rule'] == 'registry' and f['level'] == 'error']:
+        out += campus_map.check(root)
     return out
 
 

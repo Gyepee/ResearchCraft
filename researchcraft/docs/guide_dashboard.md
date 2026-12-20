@@ -159,5 +159,6 @@ for run in sorted((ROOT / DEPT / 'outputs' / 'plot_event_rates').glob('*/run_rec
 | `refresh-cards [--department X]` | 등록된 카드 생산기 실행 |
 | `new-department <폴더> --label … --role …` | 새 부처 만들고 등록 |
 | `version`, `update --ref <판>` | 엔진 판 확인·받기 |
+| `map-check [--suggest]` | 관계망 미관 점검: 칸 겹침·길이 다른 연구동 밑을 지남·겹친 길·이름표 자리. `--suggest`는 더 나은 칸 배치를 보여만 준다([규칙](rules_campus_map_review.md)) |
 | `engine-changes` | 이 연구단지에서 원본과 다르게 고친 엔진 파일과 commit 보기(읽기만) |
 | `selftest` | 임시 폴더에서 카드·판단·처리·관측·점검 흐름 시험 |

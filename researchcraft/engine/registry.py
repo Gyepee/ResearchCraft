@@ -13,6 +13,7 @@ ROOT = Path(os.environ.get('CAMPUS_ROOT') or Path(__file__).resolve().parents[2]
 REGISTRY = 'campus.json'
 FOLDER_NAME = re.compile(r'^[A-Z][A-Za-z0-9]+$')
 RELATION_KINDS = ('flow', 'reference')
+RELATION_STATUSES = {'confirmed', 'proposed'}
 
 
 def root():
@@ -62,6 +63,8 @@ def validate(data, base):
             add(f"관계 {rel.get('from')} → {rel.get('to')}: 등록되지 않은 부처입니다")
         if rel.get('kind') not in RELATION_KINDS:
             add(f"관계 {rel.get('from')} → {rel.get('to')}: kind는 flow 또는 reference입니다")
+        if rel.get('status', 'confirmed') not in RELATION_STATUSES:
+            add(f"관계 {rel.get('from')} → {rel.get('to')}: status는 confirmed(확인됨, 길을 냄) 또는 proposed(확인 전, 길을 내지 않음)입니다")
     for child in sorted(base.iterdir()) if base.is_dir() else []:
         if child.is_dir() and (child / 'AGENTS.md').is_file() and child.name not in known:
             add(f'`{child.name}`에 AGENTS.md가 있지만 campus.json에 등록되지 않았습니다', 'warning')

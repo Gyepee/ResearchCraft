@@ -48,7 +48,9 @@ def state(root=None):
             'card_path': card['folder'] + '/card.json',
         })
     history = observe.read_history(root, owner)
-    return {'campus': data, 'version': version(), 'root': str(root.resolve()), 'status': data.get('status', 'built'), 'cards': out, 'card_errors': errors, 'history': history,
+    from . import campus_map
+    map_problems = [p for p in campus_map.analyze(data)[1] if p['level'] != 'info']
+    return {'campus': data, 'version': version(), 'root': str(root.resolve()), 'status': data.get('status', 'built'), 'cards': out, 'card_errors': errors, 'history': history, 'map_problems': map_problems,
             'changes': observe.read_changes(root, owner), 'owner': owner,
             'generated_at': reviews.now(), 'last_observed': history[-1]['at'] if history else None}
 

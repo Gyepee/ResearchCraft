@@ -28,9 +28,11 @@ function campusRoute(a, b) {
   return [[a.x, a.y], [gx, a.y], [gx, gy], [b.x, gy], [b.x, b.y]];
 }
 const routePath = points => points.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join('');
+// 길을 낼 관계: status가 없거나 confirmed. proposed(확인 전)는 길도 선도 내지 않는다.
+const confirmedRelations = relations => (relations || []).filter(r => (r.status || 'confirmed') === 'confirmed');
 function campusLinks(place, relations) {
   const seen = new Set();
-  return (relations || []).filter(r => place[r.from] && place[r.to]).map(r => {
+  return confirmedRelations(relations).filter(r => place[r.from] && place[r.to] && r.from !== r.to).map(r => {
     const key = [r.from, r.to].sort().join('|');
     if (seen.has(key)) return null;
     seen.add(key);

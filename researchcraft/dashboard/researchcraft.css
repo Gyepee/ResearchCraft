@@ -37,3 +37,8 @@
 @media (prefers-reduced-motion:reduce){.station-alert .alert-lamp,.station-sparkle{animation:none}}
 /* 코드 글꼴에 한글이 없을 때(예: <사용자>) 한글 글꼴로 이어 쓴다 */
 code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",WorkspaceKorean,monospace}
+/* 관계망 점검 결과(campus_map.py). 지도 아래 안내 줄에 붙는다 */
+.map-problems{margin-top:10px;padding:10px 14px;border-left:3px solid #bd7617;background:#fff8ec;color:#6b4a12;border-radius:0 8px 8px 0}
+.map-problems ul{margin:6px 0 0;padding-left:20px}
+.proposed-relations{margin-top:10px;padding:10px 14px;border-left:3px dashed #6e849a;background:#f3f6f9;color:#3d5266;border-radius:0 8px 8px 0}
+.proposed-relations ul{margin:6px 0 0;padding-left:20px}

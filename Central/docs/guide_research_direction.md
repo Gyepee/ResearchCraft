@@ -8,14 +8,16 @@
 |---|---|---|
 | 연구 목적 | (연구자가 정함) | 미정 |
 | 핵심 질문 | (1~3개) | 미정 |
+| 용어 | [ontology_terms.csv](ontology_terms.csv) | 운영 용어만 있음 |
 | 가설 | [research_hypotheses.csv](research_hypotheses.csv) | 예시 행 `H000`만 있음 |
 | 프로토콜 | [research_protocols.csv](research_protocols.csv) | 예시 행 `P000`만 있음 |
-| 부처 구성 | [campus.json](../../campus.json) | 예시 세 부처 |
-| 용어 | [ontology_terms.csv](ontology_terms.csv) | 운영 용어만 있음 |
+| 부처 구성 | [campus.json](../../campus.json) | 예시 네 부처 |
+| 관계·배경 | `campus.json`의 `relations`·`map_theme` | 미정 |
+| 운영 | 정기 관측·에이전트 담당·외부 쓰기 승인 | 미정 |
 | 열린 결정 | [questions_campus_setup.md](questions_campus_setup.md) | 진행 중 |
 
 상태 값: 미정 → 초안 → 확정. 확정은 연구자가 말한 날짜와 함께 [결정 기록](log_direction_changes.md)에 남긴 것만 뜻한다.
-`Central/scripts/write_direction_cards.py`가 이 표를 읽어, 미정·초안이 남아 있으면 대시보드에 「중앙 부처 준비」 검토 카드를 올린다. 칸을 채우면 「상태」 열도 함께 고친다.
+`Central/scripts/write_direction_cards.py`가 이 표를 읽어 대시보드에 **건설 단계 카드**(「건설 1/8 · 연구 목적」…)를 올린다. 표 위에서부터 한 단계씩: 끝난 단계는 「생성 완료」, 지금 단계 하나만 「검토 필요」(그 단계에서 물을 질문)이고 다음 단계는 아직 올리지 않는다. 「열린 결정」 행은 단계가 아니다. 칸을 채우면 「상태」 열도 함께 고친다. 상태를 `보류`로 두면 그 단계를 건너뛰고 다음 단계로 간다(나중에 다시 묻는다).
 
 ## 연구 목적
 

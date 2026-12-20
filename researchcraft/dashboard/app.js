@@ -171,6 +171,7 @@ function placeLabels(edges, place) {
     return [Math.min(p[0], q[0]) - 3, Math.min(p[1], q[1]) - 3, Math.max(p[0], q[0]) + 3, Math.max(p[1], q[1]) + 3];
   }));
   edges.forEach((e, k) => {
+    if (!e.label) return;                   // 이름표 없는 관계는 선만
     const w = Math.max(70, e.label.length * 11 + 24);
     const box = ([x, y]) => [x - w / 2 - 4, y - 16, x + w / 2 + 4, y + 16];
     const others = lines.filter((_, j) => j !== k).flat();
@@ -211,10 +212,17 @@ function renderCampus() {
   const height = campusHeight(place);
   renderThemeButtons();
   const snap = snapshotAt();
-  const edges = placeLabels((state.campus.relations || []).filter(r => place[r.from] && place[r.to]).map(r => ({...r, ...edgePath(place[r.from], place[r.to])})), place);
+  const seenPairs = new Set();               // 같은 두 연구동 사이는 한 번만(map-check가 주의로 알림)
+  const edges = placeLabels(confirmedRelations(state.campus.relations).filter(r => {
+    const key = [r.from, r.to].sort().join('|');
+    if (!place[r.from] || !place[r.to] || r.from === r.to || seenPairs.has(key)) return false;
+    seenPairs.add(key);
+    return true;
+  }).map(r => ({...r, label: (r.label || '').trim()})).map(r => ({...r, ...edgePath(place[r.from], place[r.to])})), place);
   const markup = edges.map(e => {
     const width = Math.max(70, e.label.length * 11 + 24);
-    return `<g class="campus-connection"><title>${esc(e.from + ' → ' + e.to + ' · ' + e.label)}</title><path d="${e.path}" class="flow-edge ${e.kind === 'reference' ? 'reference' : ''}" marker-end="url(#${e.kind === 'reference' ? 'reference-head' : 'flow-head'})"/><g class="edge-caption" transform="translate(${e.lx},${e.ly})"><rect x="${-width / 2}" y="-13" width="${width}" height="26" rx="9"/><text class="edge-label" text-anchor="middle" dominant-baseline="central">${esc(e.label)}</text></g></g>`;
+    const caption = e.label ? `<g class="edge-caption" transform="translate(${e.lx},${e.ly})"><rect x="${-width / 2}" y="-13" width="${width}" height="26" rx="9"/><text class="edge-label" text-anchor="middle" dominant-baseline="central">${esc(e.label)}</text></g>` : '';
+    return `<g class="campus-connection"><title>${esc(e.from + ' → ' + e.to + (e.label ? ' · ' + e.label : ''))}</title><path d="${e.path}" class="flow-edge ${e.kind === 'reference' ? 'reference' : ''}" marker-end="url(#${e.kind === 'reference' ? 'reference-head' : 'flow-head'})"/>${caption}</g>`;
   }).join('');
   const nodes = depts.map(d => {
     const p = place[d.folder], s = deptCounts(d.folder), i = snap?.departments?.[d.folder];
@@ -235,7 +243,21 @@ function renderCampus() {
   host.querySelectorAll('[data-output-department]').forEach(n => { n.onclick = () => showDepartment(n.dataset.outputDepartment, deptCounts(n.dataset.outputDepartment).review ? 'needs_review' : 'handled'); });
   if (state.status === 'blueprint') { $('campus-time-label').textContent = '설계도 · 예시 연구동'; } else
   $('campus-time-label').textContent = campusTime && snap ? shortTime(snap.at) + ' 관측 · 연구동의 파일 수·용량이 이 시점 값입니다' : '현재 관측' + (snap ? ' · ' + shortTime(snap.at) : ' 없음');
-  $('flow-basis').textContent = (state.campus.relations || []).length ? '연결선은 campus.json에 연구자가 등록한 관계입니다. 실선은 입력·처리 연결, 점선은 계획·근거 참조입니다. 실제 전송이 실행됐다는 뜻은 아닙니다.' : '아직 등록된 관계가 없습니다. 관계는 연구자가 campus.json의 relations에서 정합니다.';
+  $('flow-basis').textContent = (state.campus.relations || []).length ? '연결선은 campus.json에 등록하고 연구자가 확인한 관계입니다. 실선은 입력·처리 연결, 점선은 계획·근거 참조입니다. 실제 전송이 실행됐다는 뜻은 아닙니다.' : '아직 등록된 관계가 없습니다. 관계는 연구자가 campus.json의 relations에서 정합니다.';
+  const proposed = (state.campus.relations || []).filter(r => (r.status || 'confirmed') === 'proposed');
+  if (proposed.length) {           // 확인 전 관계: 길을 내지 않고 목록으로만
+    const note = document.createElement('div');
+    note.className = 'proposed-relations';
+    note.innerHTML = `<strong>확인 전 관계 ${proposed.length}건</strong> · 연구자가 확인하기 전이라 길을 내지 않았습니다. 확인되면 <code>status</code>를 <code>confirmed</code>로 바꿉니다.<ul>${proposed.map(r => `<li>${esc(deptInfo(r.from)?.label || r.from)} → ${esc(deptInfo(r.to)?.label || r.to)}${r.label ? ' · ' + esc(r.label) : ''}</li>`).join('')}</ul>`;
+    $('flow-basis').append(note);
+  }
+  const mapProblems = state.map_problems || [];
+  if (mapProblems.length) {        // 관계망 미관 점검(researchcraft/docs/rules_campus_map_review.md)
+    const note = document.createElement('div');
+    note.className = 'map-problems';
+    note.innerHTML = `<strong>관계망 점검 ${mapProblems.length}건</strong> · 에이전트에게 「관계망 점검해 줘」라고 하면 <code>campus.py map-check --suggest</code>로 고칠 배치를 제안합니다.<ul>${mapProblems.map(p => `<li>${esc(p.message)}</li>`).join('')}</ul>`;
+    $('flow-basis').append(note);
+  }
 }
 
 // ---------- 워크스페이스 변화 ----------
@@ -496,7 +518,7 @@ function fillDepartment(folder) {
 <h3 class="drawer-section">검토하는 사항</h3>${kinds.size ? `<ul class="drawer-list">${[...kinds].sort((a, b) => b[1] - a[1]).map(([k, n]) => `<li><span>${esc(k)}</span><b class="needs">${n}건</b></li>`).join('')}</ul>` : '<p class="muted">지금 검토할 카드가 없습니다.</p>'}
 <h3 class="drawer-section">규약 점검</h3>${check ? `<ul class="drawer-list"><li><span>${esc(check.title || '규약 점검')}</span><b class="${check.status === 'needs_review' ? 'needs' : 'ok'}">${check.status === 'needs_review' ? '검토 필요' : '문제 없음'}</b></li></ul>` : '<p class="muted">아직 점검하지 않았습니다. 「지금 관측」이 점검 카드를 씁니다.</p>'}
 <h3 class="drawer-section">카드 생산 도구</h3>${producers.length ? `<ul class="drawer-list">${producers.map(p => `<li><span><code>${esc(p.tool)}</code></span><span class="small"><code>${esc(p.command)}</code></span></li>`).join('')}</ul>` : '<p class="muted">등록된 카드 생산 도구가 없습니다(campus.json의 card_producers).</p>'}
-<h3 class="drawer-section">관계</h3>${rel.length ? `<ul class="drawer-list">${rel.map(r => `<li><span>${esc(r.from)} → ${esc(r.to)}</span><span>${esc(r.label)} · ${r.kind === 'reference' ? '참조' : '입력·처리'}</span></li>`).join('')}</ul>` : '<p class="muted">등록된 관계가 없습니다. 관계는 연구자가 정합니다.</p>'}
+<h3 class="drawer-section">관계</h3>${rel.length ? `<ul class="drawer-list">${rel.map(r => `<li><span>${esc(r.from)} → ${esc(r.to)}</span><span>${r.label ? esc(r.label) + ' · ' : ''}${r.kind === 'reference' ? '참조' : '입력·처리'}${(r.status || 'confirmed') === 'proposed' ? ' · 확인 전(길 없음)' : ''}</span></li>`).join('')}</ul>` : '<p class="muted">등록된 관계가 없습니다. 관계는 연구자가 정합니다.</p>'}
 <details><summary>파일·폴더 · ${i ? fmt(i.files) + '개 · ' + size(i.bytes) : '미관측'}</summary><div class="folder-grid">${Object.entries(i?.by_folder || {}).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<div class="folder-tile"><strong>${esc(k)}</strong>${fmt(n)}개</div>`).join('')}</div></details>
 <details><summary>최근 변경 문서</summary>${changes.map(c => `<p class="small"><span class="badge">${{added: '추가', modified: '변경', removed: '경로 미검출'}[c.kind]}</span> ${esc(c.path)}</p>`).join('') || '<p class="muted">기록된 문서 변경이 없습니다.</p>'}</details>`;
   $('drawer-body').querySelectorAll('[data-drawer-open]').forEach(b => b.onclick = () => showDepartment(folder, b.dataset.drawerOpen));
