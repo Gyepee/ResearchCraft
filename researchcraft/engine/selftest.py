@@ -37,6 +37,35 @@ def run():
     return 0
 
 
+def _station(root, central, owner):
+    """우주정거장 스킨: 건물 배정, 보고서 경로 제한, 우선순위 기록."""
+    from . import station
+    original = registry.load(root)
+    first = station.brief(root)
+    assert first['places']['headquarters'] == central and first['places']['server'] == owner
+    assert first['slurm'] is None and first['questions'] is None and first['reports'] == []
+    report = f'{central}/docs/log_handoffs.md'
+    registry.save(dict(original, skin='abyss_station', station={
+        'name': '시험 기지', 'places': {'dome': 'SignalAnalysis'},
+        'reports': [{'id': '001', 'title': '보고서', 'department': central, 'path': report},
+                    {'id': '002', 'title': '밖', 'department': central, 'path': '../secret.md'}]}), root)
+    questions = root / central / 'docs' / 'questions_station.tsv'
+    questions.write_text('id\tlink\tpriority\tko\ten\tvoice\talternative\nQ1\tH000\thigh\t질문\tQ\t-\t다른 설명\n', encoding='utf-8')
+    out = station.brief(root)
+    assert out['name'] == '시험 기지' and out['places']['dome'] == 'SignalAnalysis'
+    assert out['reports'][0]['body'] and out['reports'][1]['body'] is None
+    assert station.priorities(root, {'id': 'Q1', 'priority': 'low', 'previous': None}) == {'Q1': 'low'}
+    for bad in ({'id': 'Q1', 'priority': 'high', 'previous': None}, {'id': 'Q9', 'priority': 'low'}):
+        try:
+            station.priorities(root, bad)
+            raise AssertionError('잘못된 우선순위가 저장됨')
+        except ValueError:
+            pass
+    questions.unlink()
+    (root / central / 'outputs' / 'question_priorities.tsv').unlink()
+    registry.save(original, root)
+
+
 def _run(root):
     data = registry.load(root)
     owner = registry.dashboard_owner(data)
@@ -118,6 +147,8 @@ def _run(root):
     (root / 'SignalAnalysis' / 'scripts' / 'final2.py').write_text('')
     found = checks.check_department(root, 'SignalAnalysis')
     assert any('notes.md' in f['path'] for f in found) and any('final2.py' in f['path'] for f in found), found
+
+    _station(root, central, owner)
 
     assert server.state(root)['status'] == 'blueprint'
     from . import build

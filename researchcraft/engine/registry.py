@@ -54,6 +54,8 @@ def validate(data, base):
             add(f'`{folder}`: label(화면 이름)과 role(한 줄 역할)이 필요합니다')
     if data.get('map_theme', 'lawn') not in ('lawn', 'station'):
         add('map_theme은 lawn(잔디밭) 또는 station(우주 정거장)입니다')
+    if data.get('skin', 'classic') not in ('classic', 'abyss_station'):
+        add('skin은 classic(기본 대시보드) 또는 abyss_station(픽셀 우주정거장)입니다')
     port = data.get('dashboard_port', 8780)
     if not isinstance(port, int) or not 1024 <= port <= 65535:
         add('dashboard_port는 1024~65535 사이의 정수입니다')

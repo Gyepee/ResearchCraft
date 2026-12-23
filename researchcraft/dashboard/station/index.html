@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<!-- ABYSS Station 스킨. ResearchCraft — Jisoo Jung (https://github.com/Gyepee/ResearchCraft)의 화면 확장. 안내: researchcraft/docs/guide_station_skin.md -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABYSS · Station</title>
+<link rel="stylesheet" href="/static/station/base.css">
+<script defer src="/static/station/station.js"></script>
+</head>
+<body>
+<main aria-label="ABYSS 연구기지">
+ <div id="world">
+  <img src="/static/station/world.png" alt="우주에 떠 있는 해양 연구기지 ABYSS" width="1672" height="941" draggable="false">
+  <svg viewBox="0 0 1672 941" aria-label="연구동 지도" role="group">
+   <defs><radialGradient id="lightpool"><stop stop-color="#abfff7" stop-opacity=".24"/><stop offset=".87" stop-color="#5aebff" stop-opacity="0"/></radialGradient></defs>
+   <path data-place="headquarters" d="M473 432L555 385 532 292 602 226 654 202 678 118 702 40 779 62 778 120 750 129 752 170 829 126 847 189 802 220 876 290 847 388 930 438 912 508 824 550 601 550 481 506Z"/>
+   <path data-place="observatory" d="M232 310L235 268 279 230 280 184 331 121 413 112 432 132 484 111 511 144 461 178 505 208 526 294 436 380 354 352Z"/>
+   <path data-place="dnalab" d="M879 305L884 191 935 171 950 134 1077 123 1122 173 1122 203 1167 240 1176 302 1092 354 1012 365 960 337Z"/>
+   <path data-place="dome" d="M47 484L84 464 104 410 168 351 235 332 318 342 386 396 405 455 432 473 421 550 364 595 241 627 129 605 49 552Z"/>
+   <path data-place="hangar" d="M1014 420L1103 365 1205 338 1327 412 1333 532 1268 575 1153 592 1011 530Z"/>
+   <path data-place="server" d="M810 630L939 560 1049 586 1154 642 1174 718 1092 779 965 784 810 705Z"/>
+   <path data-place="Rover" d="M636 613L704 563 756 599 768 680 639 680Z"/>
+   <circle class="beacon" cx="711" cy="574" r="6"/>
+   <g class="life" pointer-events="none" aria-hidden="true" shape-rendering="crispEdges">
+    <g fill="#88fff9">
+     <rect class="bubble" x="146" y="448" width="6" height="6"/>
+     <rect class="bubble late" x="176" y="465" width="5" height="5"/>
+     <rect class="bubble" x="315" y="471" width="5" height="5"/>
+     <rect class="bubble late" x="1083" y="287" width="5" height="5"/>
+    </g>
+    <g fill="#ebffff" class="glints">
+     <path d="M75 310h6v-8h4v8h7v4h-7v7h-4v-7h-6zM1281 61h6v-8h4v8h7v4h-7v7h-4v-7h-6zM852 867h6v-8h4v8h7v4h-7v7h-4v-7h-6z"/>
+    </g>
+    <path class="meteor" fill="#befbff" d="M906 13h8v6h-8zM916 9h9v4h-9zM926 5h7v4h-7z"/>
+    <path class="blink" fill="#061335" d="M657 619h12v17h-12zM675 619h13v17h-13z"/>
+    <path class="blink" fill="#a0ffff" d="M658 627h10v3h-10zM676 627h11v3h-11z"/>
+    <path class="thrust" fill="#65fffe" d="M183 663h23v10h-23zM1220 647h18v10h-18zM695 864h27v10h-27z"/>
+    <g class="jelly" transform="translate(263 436)">
+     <path fill="#48deff" d="M0 0h4v-4h5v-3h10v3h5v4h4v10H0z"/>
+     <path fill="#6974ef" d="M3 1h4v-3h14v3h4v6H3z"/>
+     <path fill="white" d="M6 2h3v4H6zM19 2h3v4h-3z"/>
+     <path class="tails" stroke="#52faff" stroke-width="3" fill="none" d="M5 10v5h-3v6h3v3M14 10v6h3v6h-3v6M23 10v4h-2v5h3v4"/>
+    </g>
+   </g>
+  </svg>
+  <div id="tip" hidden role="tooltip"></div>
+  <nav aria-label="기지 메뉴"></nav>
+ </div>
+ <div id="small" aria-label="작은 화면 바로가기"></div>
+</main>
+<dialog id="panel" aria-labelledby="heading">
+ <header><button id="back" aria-label="뒤로">←</button><div><small id="eyebrow"></small><h1 id="heading"></h1></div><button id="close" aria-label="닫기">×</button></header>
+ <section id="inside"></section>
+ <footer><button id="refresh">현황 갱신</button><span id="time"></span></footer>
+</dialog>
+</body></html>

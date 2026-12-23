@@ -1,10 +1,14 @@
 """루프백 전용 대시보드 서버. 표준 라이브러리만 쓴다.
 
-GET  /                화면(researchcraft/dashboard)
+GET  /                화면(researchcraft/dashboard). campus.json의 skin이 abyss_station이면 /station과 같다
+GET  /classic         기본 대시보드(항상)
+GET  /station         픽셀 우주정거장 화면(항상)
+GET  /api/station     우주정거장 화면 자료, /api/station/resources는 Slurm(설정했을 때만)
 GET  /api/state       등록부·관측 추이·문서 변경·카드와 상태
 GET  /file?path=...   부처 outputs 안의 파일, docs 안의 md·csv만 연다
 POST /api/decision    판단 저장(현재 판만, 최대 200장)
 POST /api/observe     지금 관측
+POST /api/priority    우주정거장 화면의 질문 우선순위
 """
 from __future__ import annotations
 
@@ -16,7 +20,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, quote, urlsplit
 
 from . import cards as cardlib
-from . import observe, registry, reviews
+from . import observe, registry, reviews, station
 
 STATIC = Path(__file__).resolve().parents[1] / 'dashboard'
 TEXT_TYPES = {'.md', '.csv', '.tsv', '.txt', '.json', '.log', '.py', '.sh', '.yaml', '.yml'}
@@ -105,9 +109,18 @@ def serve(port=8780, root=None):
         def send_json(self, value, status=200):
             self.send(json.dumps(value, ensure_ascii=False), 'application/json; charset=utf-8', status)
 
+        def skin(self):
+            try:
+                return registry.load(root).get('skin')
+            except (OSError, ValueError):
+                return None                                # 등록부 오류는 기본 화면이 알려 준다
+
         def do_GET(self):
             url = urlsplit(self.path)
-            if url.path in ('/', '/index.html'):
+            home = url.path in ('/', '/index.html')
+            if url.path in ('/station', '/station/') or home and self.skin() == station.SKIN:
+                self.send((STATIC / 'station' / 'index.html').read_bytes(), 'text/html; charset=utf-8')
+            elif home or url.path == '/classic':
                 self.send((STATIC / 'index.html').read_bytes(), 'text/html; charset=utf-8')
             elif url.path.startswith('/static/'):
                 name = url.path[len('/static/'):]
@@ -129,6 +142,19 @@ def serve(port=8780, root=None):
                     return self.send_json({'error': str(exc)}, 500)
                 payload['token'] = token
                 self.send_json(payload)
+            elif url.path in ('/api/station', '/api/station/resources'):
+                if self.headers.get('X-Campus-Token') != token:
+                    return self.send_json({'error': 'Session expired'}, 403)
+                try:
+                    if url.path == '/api/station':
+                        return self.send_json(station.brief(root))
+                    conf = station.slurm(registry.load(root))
+                    if conf is None:
+                        return self.send('Not found', 'text/plain', 404)
+                    from . import station_slurm
+                    self.send_json(station_slurm.sample(conf))
+                except (OSError, ValueError, TypeError) as exc:
+                    self.send_json({'error': str(exc)}, 500)
             elif url.path == '/file':
                 data = registry.load(root)
                 rel = parse_qs(url.query).get('path', [''])[0]
@@ -144,7 +170,7 @@ def serve(port=8780, root=None):
                 self.send('Not found', 'text/plain', 404)
 
         def do_POST(self):
-            if self.path not in ('/api/decision', '/api/observe'):
+            if self.path not in ('/api/decision', '/api/observe', '/api/priority'):
                 return self.send('Not found', 'text/plain', 404)
             if self.headers.get('X-Campus-Token') != token:
                 return self.send('Invalid token', 'text/plain', 403)
@@ -158,6 +184,8 @@ def serve(port=8780, root=None):
                 body = json.loads(self.rfile.read(length))
                 if self.path == '/api/observe':
                     return self.send_json(observe.observe(root))
+                if self.path == '/api/priority':
+                    return self.send_json(station.priorities(root, body))
                 data = registry.load(root)
                 owner = registry.dashboard_owner(data)
                 current, _ = cardlib.read_cards(root, registry.departments(data))
