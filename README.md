@@ -64,6 +64,7 @@ Python 3.8–3.13에서 시험했다. 외부 패키지 없음.
 | [rules_campus_map_review.md](researchcraft/docs/rules_campus_map_review.md) | 관계(길)·배치를 바꿀 때 미관 점검(`map-check`), 확인 전 관계는 길 없음 |
 | [guide_dashboard.md](researchcraft/docs/guide_dashboard.md) | 실행, 정기 관측, 카드 생산기 예시 |
 | [guide_station_skin.md](researchcraft/docs/guide_station_skin.md) | 픽셀 우주정거장 스킨(ABYSS Station) 켜기·설정 |
+| [guide_lagoon_skin.md](researchcraft/docs/guide_lagoon_skin.md) | 석호 연구 도시 스킨 켜기, 건물 배치, 새 연구동 계획 |
 | [rules_skeleton_lending.md](researchcraft/docs/rules_skeleton_lending.md) | 빌려주기·받기, 판 관리, 새 판 받기(`campus.py update`) |
 
 ## 권리

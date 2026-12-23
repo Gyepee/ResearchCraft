@@ -66,6 +66,27 @@ def _station(root, central, owner):
     registry.save(original, root)
 
 
+def _lagoon(root, owner):
+    """석호 스킨: 화면 조립, 배치 저장, 잘못된 배치 거절."""
+    from . import lagoon, server
+    text = lagoon.page(server.STATIC)
+    assert '/static/lagoon/theme.css' in text and '/static/lagoon/bridge.js' in text and '/classic' in text
+    assert lagoon.load(root) is None
+    good = {'buildings': {owner: {'x': 10, 'y': 57, 'w': 8, 'look': 'control_tower'}}, 'decor': [['yacht', 55, 62, 8.5, 1]], 'plans': []}
+    lagoon.save(root, dict(good, extra='버림'))
+    assert lagoon.load(root) == good, lagoon.load(root)
+    for bad in ({}, dict(good, buildings={'../x': good['buildings'][owner]}), dict(good, decor=[['yacht', 500, 1, 1]])):
+        try:
+            lagoon.save(root, bad)
+            raise AssertionError('잘못된 배치가 저장됨')
+        except ValueError:
+            pass
+    original = registry.load(root)
+    assert not [p for p in registry.validate(dict(original, skin='lagoon'), root) if 'skin' in p['message']]
+    lagoon.path(root).unlink()
+    lagoon.path(root).parent.rmdir()
+
+
 def _run(root):
     data = registry.load(root)
     owner = registry.dashboard_owner(data)
@@ -149,6 +170,7 @@ def _run(root):
     assert any('notes.md' in f['path'] for f in found) and any('final2.py' in f['path'] for f in found), found
 
     _station(root, central, owner)
+    _lagoon(root, owner)
 
     assert server.state(root)['status'] == 'blueprint'
     from . import build

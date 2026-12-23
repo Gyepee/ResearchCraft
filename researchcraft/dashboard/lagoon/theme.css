@@ -1,0 +1,6 @@
+/* 석호 지도와 함께 쓰는 바깥 화면. 카드와 그림은 읽기 좋게 밝은 바탕을 유지한다. */
+:root{--primary:#0f5f6e;--primary-hover:#0b4a56;--primary-soft:#e2f0f0;--primary-line:#a5c8cc;--blue:#0f5f6e;--paper:#f4ecdd}
+.main>header{background:#0b1f38;color:#fff4dc;padding:16px 22px;border-bottom:4px solid #d9b978;border-radius:8px 8px 0 0}
+.main>header h1{color:#fff4dc}.main>header .muted,.main>header a{color:#b9d9e6}
+.campus-shell{border-color:#e2d3b4}.campus-top{border-top:3px solid #5fc9c6;border-color:#eadfc6}
+.onboarding{background:#e9f3f2;border-color:#a5c8cc;border-left-color:#0f5f6e}

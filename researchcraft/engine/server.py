@@ -3,6 +3,8 @@
 GET  /                화면(researchcraft/dashboard). campus.json의 skin이 abyss_station이면 /station과 같다
 GET  /classic         기본 대시보드(항상)
 GET  /station         픽셀 우주정거장 화면(항상)
+GET  /lagoon          석호 연구 도시 화면(항상). skin이 lagoon이면 / 와 같다
+GET  /api/lagoon      석호 지도 배치, POST는 배치 저장
 GET  /api/station     우주정거장 화면 자료, /api/station/resources는 Slurm(설정했을 때만)
 GET  /api/state       등록부·관측 추이·문서 변경·카드와 상태
 GET  /file?path=...   부처 outputs 안의 파일, docs 안의 md·csv만 연다
@@ -20,7 +22,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, quote, urlsplit
 
 from . import cards as cardlib
-from . import observe, registry, reviews, station
+from . import lagoon, observe, registry, reviews, station
 
 STATIC = Path(__file__).resolve().parents[1] / 'dashboard'
 TEXT_TYPES = {'.md', '.csv', '.tsv', '.txt', '.json', '.log', '.py', '.sh', '.yaml', '.yml'}
@@ -120,6 +122,8 @@ def serve(port=8780, root=None):
             home = url.path in ('/', '/index.html')
             if url.path in ('/station', '/station/') or home and self.skin() == station.SKIN:
                 self.send((STATIC / 'station' / 'index.html').read_bytes(), 'text/html; charset=utf-8')
+            elif url.path in ('/lagoon', '/lagoon/') or home and self.skin() == lagoon.SKIN:
+                self.send(lagoon.page(STATIC), 'text/html; charset=utf-8')
             elif home or url.path == '/classic':
                 self.send((STATIC / 'index.html').read_bytes(), 'text/html; charset=utf-8')
             elif url.path.startswith('/static/'):
@@ -142,6 +146,11 @@ def serve(port=8780, root=None):
                     return self.send_json({'error': str(exc)}, 500)
                 payload['token'] = token
                 self.send_json(payload)
+            elif url.path == '/api/lagoon':
+                try:
+                    self.send_json(lagoon.load(root))
+                except (OSError, ValueError) as exc:
+                    self.send(str(exc), 'text/plain; charset=utf-8', 500)
             elif url.path in ('/api/station', '/api/station/resources'):
                 if self.headers.get('X-Campus-Token') != token:
                     return self.send_json({'error': 'Session expired'}, 403)
@@ -170,7 +179,7 @@ def serve(port=8780, root=None):
                 self.send('Not found', 'text/plain', 404)
 
         def do_POST(self):
-            if self.path not in ('/api/decision', '/api/observe', '/api/priority'):
+            if self.path not in ('/api/decision', '/api/observe', '/api/priority', '/api/lagoon'):
                 return self.send('Not found', 'text/plain', 404)
             if self.headers.get('X-Campus-Token') != token:
                 return self.send('Invalid token', 'text/plain', 403)
@@ -184,6 +193,8 @@ def serve(port=8780, root=None):
                 body = json.loads(self.rfile.read(length))
                 if self.path == '/api/observe':
                     return self.send_json(observe.observe(root))
+                if self.path == '/api/lagoon':
+                    return self.send_json(lagoon.save(root, body))
                 if self.path == '/api/priority':
                     return self.send_json(station.priorities(root, body))
                 data = registry.load(root)
